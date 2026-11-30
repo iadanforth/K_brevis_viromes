@@ -90,6 +90,25 @@ else
     echo "[copy] no $TREE_SRC yet; skipping the step 11 tree files"
 fi
 
+# ---- step 10 phylogeny: small summary files only (added 2026-11-30, prompt 75) -------
+# These four used to be copied by hand. The marker occupancy table is the input to
+# scripts/votu_marker_table.py (stage 16), so without this copy a fresh clone could not
+# rebuild output/votus/votu_marker_genes.csv. The alignments themselves (concat.aln,
+# trimmed.aln, ~60-80 MB each) stay in scratch.
+PHY_SRC="$SRC/phylogeny"
+if [[ -d "$PHY_SRC" ]]; then
+    mkdir -p "$DEST/tree"
+    for f in kbrevis_gvmags.table.tsv kbrevis_gvmags.full_output.txt \
+             kbrevis_gvmags.phylogeny_summary.txt; do
+        [[ -s "$PHY_SRC/$f" ]] && cp "$PHY_SRC/$f" "$DEST/" && echo "[copy] phylogeny: $f"
+    done
+    [[ -s "$PHY_SRC/kbrevis_gvmags.table.tsv" ]] && \
+        cp "$PHY_SRC/kbrevis_gvmags.table.tsv" "$DEST/tree/marker_occupancy_raw.tsv" \
+        && echo "[copy] phylogeny: marker occupancy -> tree/marker_occupancy_raw.tsv"
+else
+    echo "[copy] no $PHY_SRC yet; skipping the step 10 summary files"
+fi
+
 echo
 echo "[copy] verifying: every file present in the source (minus exclusions) is in the copy"
 MISSING=$(rsync -rn --itemize-changes \

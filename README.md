@@ -5689,6 +5689,11 @@ removing them was needed - the tool made it.
 seven core *Nucleocytoviricota* markers - no VLTF3, no A32 packaging ATPase, no DNA
 topoisomerase II, no TFIIB, no DNA polymerase B, no RNA polymerase alpha, no SNF2 helicase.
 
+> **This caveat was itself wrong - see section 21d (2026-11-24), which retracts it.** The
+> GVOG-to-gene-name mapping *is* documented, in the installed tool's own README at
+> `~/data10/programs/ncldv_markersearch/README.md` under "Marker Descriptions", and it
+> confirms every name used below. The paragraph is kept for the record.
+>
 > **Caveat on those gene names, added 2026-11-24 (prompt 69).** The seven markers are
 > identified in this run only by GVOG accession - `GVOGm0013`, `GVOGm0023`, `GVOGm0054`,
 > `GVOGm0172`, `GVOGm0461`, `GVOGm0760`, `GVOGm0890`. The familiar names used in the
@@ -6378,6 +6383,15 @@ bash scripts/15_fetch_booker_gvmags.sh                  # downloads 74 GenBank c
 ```
 
 Writes the three CSVs in `output/` directly, so no separate collection step is needed.
+
+### 16. Figures and vOTU tables (added 2026-11-30, see Step 23)
+
+```bash
+bash run_pipeline.sh --only 16      # origin + marker tables, tree + pipeline figures, key_figures/
+```
+
+`scripts/my_plots.Rmd` (the user's own notebook) is not run by the pipeline. See Step 23
+for what it needs before a clone can knit it.
 
 ### R. What the 2026-11-19 reproducibility audit found
 
@@ -8313,8 +8327,13 @@ came out (section 10j). Straight from `kbrevis_gvmags.table.tsv`:
 
 Every other vOTU scores 1 on at least one marker. The reason is mechanical: a phylogeny is
 built from an alignment of shared genes, so a genome sharing **no** gene with the others
-has nothing to align and no position to occupy. This is not a threshold that could be
-loosened.
+has nothing to align and no position to occupy.
+
+> **Correction, 2026-11-24.** This paragraph originally continued: *"This is not a threshold
+> that could be loosened."* **That is wrong.** It is a hard-coded per-marker bit-score cutoff
+> in `ncldv_markersearch.py`, and both vOTU19 and vOTU05 did produce marker hits that fell
+> below it. See section 21b for the hits, the cutoffs and why they were nevertheless left
+> alone.
 
 **It is also a result worth reporting, not just a technicality.** vOTU05 is the awkward
 one: CheckV called it 100% complete at 203 kb, it has no relative in GVMAGs V2, and it
@@ -8466,9 +8485,11 @@ step 18 figure, which makes its weak placement worth knowing.
 
 Two things the table does **not** say:
 
-1. **The columns have no gene names**, only GVOG accessions. See the caveat added to
-   section 10j: the names cannot be recovered from anything in this project, and the
-   familiar list that appears elsewhere in this README is unverified.
+1. **The columns have no gene names**, only GVOG accessions. The names *are* known -
+   GVOGm0013 SFII, GVOGm0023 RNAPL, GVOGm0054 PolB, GVOGm0172 TFIIB, GVOGm0461 TopoII,
+   GVOGm0760 A32, GVOGm0890 VLTF3 - from the table in section 21d; they just were not added
+   to the CSV header. (This item previously said the names "cannot be recovered from
+   anything in this project"; corrected 2026-11-24, see section 21d.)
 2. **It describes one genome per vOTU** - the step 09 representative, which is the genome
    step 10 put into the alignment. A non-representative member of one of the 6 multi-member
    vOTUs could carry a marker its representative lacks; that is untested.
@@ -8848,6 +8869,297 @@ ls ~/scr10/data/kbrevis/contigs_merged/*_merged_contigs.fasta | wc -l   # 20  af
 grep -c '^>' ~/scr10/data/kbrevis/phylogeny/kbrevis_gvmags.trimmed.aln   # 1564 after step 10
 ls ~/scr10/data/kbrevis/abundance/per_sample/*_coverm.tsv | wc -l        # 11   after step 14
 ```
+
+### Step 21. Why vOTU19 is not in the IQ-TREE result (2026-11-24)
+
+Asked in conversation (PROMPT_LOG.md entry 71, back-filled 2026-11-30 in prompt 72). Two statements made earlier in this README turned out to be wrong and
+are corrected here and in place.
+
+#### 21a. The mechanical answer
+
+vOTU19 never reached IQ-TREE. The chain is:
+
+```
+26 GVMAGs -> 19 vOTU representatives -> pyrodigal-gv proteins -> ncldv_markersearch
+   -> 7-marker concatenated alignment -> trimAl -> IQ-TREE
+```
+
+`ncldv_markersearch` writes one sequence block per taxon per marker. A taxon that retains
+**no** marker gets no block, so it is simply not written to `kbrevis_gvmags.concat.aln`, and
+IQ-TREE never sees it. 1,566 taxa went into markersearch; the alignment holds 1,564; the
+`.iqtree` file reports `Input data: 1564 sequences with 37739 amino-acid sites`. The two
+missing taxa are vOTU19 (`SRR28004139__SRR28004139_bin_7`) and vOTU05
+(`SRR28004151__SRR28004151_bin_29`), the only two rows of all 1,566 in
+`output/tree/marker_occupancy_raw.tsv` that are zero across all seven columns. Confirmed
+directly:
+
+```bash
+grep -c "vOTU19" ~/scr10/data/kbrevis/phylogeny/work/kbrevis_gvmags.concat.aln   # 0
+grep -c "vOTU13" ~/scr10/data/kbrevis/phylogeny/work/kbrevis_gvmags.concat.aln   # 1
+grep -o "vOTU19[^,)]*" output/tree/kbrevis_gvmags.treefile                       # no match
+```
+
+No decision was made to exclude it. There is no `--min-markers` flag anywhere in step 10;
+the drop is a side effect of having nothing to concatenate.
+
+#### 21b. Correction: this *is* a threshold, and vOTU19 did have marker hits
+
+> **Correction, 2026-11-24.** Section 20a says of the two zero-marker genomes: *"a genome
+> sharing **no** gene with the others has nothing to align and no position to occupy. This
+> is not a threshold that could be loosened."* The first sentence is right; **the second is
+> wrong.** It is precisely a threshold, and it is hard-coded.
+
+`ncldv_markersearch.py` line 16 sets a **per-marker minimum HMMER bit score**:
+
+```python
+score_dict = {"GVOGm0890":float(50),  "GVOGm0760":float(80),  "GVOGm0461":float(500),
+              "GVOGm0172":float(80),  "GVOGm0054":float(300), "GVOGm0023":float(550),
+              "GVOGm0022":float(550), "GVOGm0013":float(160), "GVOGm0003":float(130)}
+```
+
+A hit below its marker's value is recorded in the raw parse but not counted in the
+occupancy table and not put into the alignment. vOTU19 **had two hits to markers in the
+seven-marker set**, and both failed:
+
+| vOTU19 protein (contig) | marker | HMM-aligned aa | bit score | cutoff | kept? |
+|---|---|---|---|---|---|
+| `NODE_8583_length_3928_cov_3.03` gene 7 | GVOGm0461 (TopoII) | 173 (HMM pos. 666-839) | **92.4** | 500 | no |
+| `NODE_12128_length_2935_cov_2.96` gene 1 | GVOGm0760 (A32) | 26 | **12.9** | 80 | no |
+
+vOTU05 is the same story: one hit to GVOGm0013 (SFII) at **84.9** against a cutoff of 160,
+plus a hit to GVOGm0036, which is not one of the seven. Verify with:
+
+```bash
+grep "vOTU19\|vOTU05" ~/scr10/data/kbrevis/phylogeny/work/kbrevis_gvmags.rawout.txt
+```
+
+The TopoII hit is the informative one. DNA topoisomerase II is roughly 1,200 aa; this hit
+covers 173 aa, aligned to HMM positions 666-839 - the middle of the gene, on a 3,928 bp
+contig. That is what a gene broken by an assembly gap looks like, not an absent gene. A bit
+score of 92 over 173 aa is a real but partial match. So the honest statement is **"no marker
+passed the tool's bit-score cutoff"**, not "no marker is present".
+
+This matters because it is loosenable in principle: the cutoffs live in a dictionary in the
+script and could be lowered. **It was not loosened, and should not be**, for two reasons.
+First, these cutoffs are the tool author's published values and the paper used the tool as
+distributed; changing them makes our tree non-comparable to theirs. Second, admitting a
+173 aa fragment of one gene as a taxon's entire contribution to a 37,739-column alignment
+means ~99.5% missing data, and data-poor taxa in a concatenated alignment attach to each
+other with spuriously high bootstrap support. vOTU13, already in the tree on 2 of 7 markers
+with 74.8% missing data, is the cautionary case recorded in `output/tree/README.md`;
+vOTU19 would be far worse.
+
+#### 21c. Why vOTU19's markers are fragments: the bin is poor
+
+vOTU19 is not a borderline giant-virus genome. From its row in
+`output/votus/all_gvmag_summaries.tsv`:
+
+| field | value | what it says |
+|---|---|---|
+| `n_contigs` / `length_bp` | 64 / 216,065 | 216 kb is a plausible NCLDV size... |
+| `n50_bp` / `longest_contig_bp` | 3,239 / 6,058 | ...but in 64 pieces, the longest 6 kb |
+| contig coverage | ~2-3x throughout | assembled from very few reads |
+| `checkv_quality` / `checkv_completeness` | Not-determined / NA | CheckV could not place it at all |
+| `checkv_viral_genes` / `checkv_host_genes` | 1 / 152 | almost everything looks cellular |
+| `genomad_virus_hallmarks` | 0 | no hallmark gene of any virus |
+| `gvclass_order_completeness` | 0.0 | GVClass found no order-level marker set |
+| `gvclass_cellular_unique` | 2 | it does carry cellular markers |
+
+Its 265 predicted proteins top out at 779 aa, and 98 of the 265 are flagged
+`partial=01`/`partial=10` by Prodigal, meaning they run off a contig end. The seven markers
+are long genes - RNAP alpha and TopoII are each ~1,000-1,200 aa, PolB ~1,000 - and a 3.2 kb
+N50 cannot hold them intact. (`ncldv_markersearch` does try to rejoin genes split across
+contigs, which is why step 10 checks that every `.faa` has Prodigal-style `contig_N` IDs,
+but joining fragments cannot recover a gene whose middle is missing from the assembly.)
+
+GVClass does put it at `o_Pandoravirales;f_PV_05;g_g885;s_singleton`, but on a single vote
+with `order_completeness` 0.0 and 2 unique GVOG8 markers, so that lineage carries little
+weight. The defensible description of vOTU19 is **a low-coverage, highly fragmented bin with
+one partial topoisomerase-like hit**, not a giant virus genome whose phylogenetic position
+is unknown. Its absence from the tree is a reasonable outcome, and unlike vOTU05 (100%
+CheckV-complete, 203 kb, 26 contigs, N50 10.7 kb, yet also zero passing markers) it is not
+a puzzle.
+
+#### 21d. Correction: the marker gene names *are* verifiable
+
+> **Correction, 2026-11-24.** The caveat added to section 10j on 2026-11-24 (prompt 69)
+> states that the seven markers' gene names "cannot be recovered from anything in this
+> project" and should be "treated as unconfirmed", and section 10k repeats that. **That is
+> wrong.** The mapping is documented in the installed tool's own README, at
+> `~/data10/programs/ncldv_markersearch/README.md`, under "Marker Descriptions". It was
+> missed because the earlier search looked only at the HMM file's headers and the GVMAGs V2
+> proteomes.
+
+The authoritative table, copied from that file:
+
+| GVOG | Name | Description |
+|---|---|---|
+| GVOGm0003 | MCP | NCLDV major capsid protein (**not** in the 7-marker set) |
+| GVOGm0013 | SFII | DEAD/SNF2-like helicase |
+| GVOGm0022 | RNAPS | DNA-directed RNA polymerase beta subunit (**not** in the 7-marker set) |
+| GVOGm0023 | RNAPL | DNA-directed RNA polymerase alpha subunit |
+| GVOGm0054 | PolB | DNA polymerase family B |
+| GVOGm0172 | TFIIB | Transcription initiation factor IIB |
+| GVOGm0461 | TopoII | DNA topoisomerase II |
+| GVOGm0760 | A32 | Packaging ATPase |
+| GVOGm0890 | VLTF3 | Poxvirus late transcription factor VLTF3 |
+
+The names used in the comment block of `scripts/10_gvmag_phylogeny.slurm` and in the prose
+of sections 10j and 20a were therefore correct all along. The only adjustment is that
+GVOGm0013 is the tool's `SFII`, described as a DEAD/SNF2-like helicase - "SNF2 helicase" as
+written elsewhere in this README is a fair short form of the same gene. `output/votus/
+votu_marker_genes.csv` still has accession-only column headers; adding the names to it was
+not done.
+
+### Step 22. Four runs analysed here are not in the paper (2026-11-30)
+
+Written by Claude Code on 2026-11-30 (prompts 73-74 in `PROMPT_LOG.md`). **No analysis
+was changed. This is a caveat only.**
+
+BioProject PRJNA1077797 holds 20 runs, and this pipeline used all 20. Booker et al. 2026
+Supplemental Data 1 lists only **16**, so four runs analysed here were not part of the
+study. The SRX/BioSample accessions in Supplemental Data 1 map to runs in
+`metadata/SraRunTable.csv` as follows:
+
+| paper ID | paper accession | run | library name | in paper? |
+|---|---|---|---|---|
+| CH2_C1 | SRX23656680 | SRR28004141 | CH2_Control_T15_metaG | yes |
+| CH2_1A | SRX23656682 | SRR28004139 | CH2_BF1_metaG | yes |
+| CH2_1B | SRX23656683 | SRR28004138 | CH2_BF2_metaG | yes |
+| CH2_022B | SRX23656684 | SRR28004137 | CH2_VF1_metaG | yes |
+| CH2_022C | SRX23656667 | SRR28004154 | CH2_VF2_metaG | yes |
+| Dec20-Aug21_022uM (9) | SRX23656668-676 | SRR28004153 ... SRR28004145 | 1220_metaG ... 0821_metaG | yes |
+| Sept21_022uM | SAMN50254270 | SRR34748664 | 0921_metaG | yes |
+| Mar22_022uM | SAMN50254271 | SRR34748663 | 0322_metaG | yes |
+| - | SRX23656681 | SRR28004140 | CH2_Control_T0_metaG | **no** |
+| - | SRX23656679 | SRR28004142 | CH1_Control_metaG | **no** |
+| - | SRX23656678 | SRR28004143 | CH1_VF2_metaG | **no** |
+| - | SRX23656677 | SRR28004144 | CH1_VF1_metaG | **no** |
+
+So the paper's incubation set is the five CH2 runs (137, 138, 139, 141, 154), not the nine
+listed as `INCUBATION_SAMPLES` in `pipeline.conf`. All 11 environmental runs used for
+abundance mapping (steps 14/17) are in the paper.
+
+**What this changes in the results: one vOTU.** Of the 26 GVMAGs, only
+`SRR28004144__SRR28004144_bin_70` (CH1_VF1, Imitervirales, CheckV 82% complete) comes from
+an excluded run, and it is the singleton **vOTU06**. It has no match among the published
+GVMAGs (`output/booker_gvmag_ani_by_votu.csv`). SRR28004140, 142 and 143 produced no
+GVMAGs. Steps 01-08 are per-sample (each sample's reads are mapped only to its own
+assembly), so no other genome depends on the excluded runs. vOTU06 does not change which
+orders the step 10 reference set is drawn from, because other vOTUs are Imitervirales too.
+
+**Decision (user, 2026-11-30): keep the analysis as it is.** Re-running step 09 onward would
+renumber every vOTU after vOTU06, which would be confusing at this stage. A re-run would
+also mean a ~36 h IQ-TREE job (the last one took 35 h 42 min on 64 cores). When reporting
+results, say that vOTU06 comes from CH1, an incubation not analysed by Booker et al. 2026,
+and that "18 vOTUs" is the count from the paper's 16 samples. vOTU06 also counts toward
+the 13 vOTUs with no published match: restricted to the paper's samples, 12 are new and 6
+match.
+
+The metaSPAdes job 700722 (logs `05_metaspades_no_v_700722.*`) was assembling SRR28004142,
+one of the excluded runs. It is no longer running, and finishing it is not needed.
+
+### Step 23. Closing the gaps between `run_pipeline.sh` and what was actually run (2026-11-30)
+
+Written by Claude Code on 2026-11-30 (prompt 75 in `PROMPT_LOG.md`), before pushing to
+GitHub. The goal was that a clone plus `bash run_pipeline.sh all` rebuilds every result
+in the repository. An audit of every tracked script against the runner found three gaps.
+
+**1. Five scripts written on 2026-11-23/24 were never wired into the runner.** They were
+run by hand from the README: `votu_origin_table.py` (step 19), `votu_marker_table.py`
+(section 10k), `plot_tree_figure.py` (step 20), `plot_pipeline_figure.py`, and
+`plot_votu_vs_cells.R`. They are now **stage 16_figures**, a 2-core, 1-hour job
+(`STAGE_OPTS_helper`: astral `batch`) that runs after stage 15. Its block in
+`run_pipeline.sh`:
+
+```bash
+      16_figures)
+        submit_wrap "$s" "$dep" figures_tables "
+python3 -I scripts/votu_origin_table.py
+python3 -I scripts/votu_marker_table.py
+module load $CONDA_MODULE
+eval \"\\\$(conda shell.bash hook)\"
+conda activate aniclustermap-env          # has matplotlib
+python3 -I scripts/plot_tree_figure.py --dpi 300
+python3 -I scripts/plot_pipeline_figure.py --out-dir output
+conda deactivate
+conda activate r-plot-env
+Rscript scripts/plot_votu_vs_cells.R output/abundance/votu_rollup.tsv output/abundance/karenia_cell_counts.csv output/abundance strict
+conda deactivate
+mkdir -p output/key_figures
+cp output/Kbrevis_virome_tree.png output/pipeline_overview.png output/votu_sample_matrix.png output/key_figures/" ;;
+```
+
+The stage also refreshes three of the six images in `output/key_figures/` (the tree, the
+pipeline diagram and the sample matrix). Those three were confirmed to be byte-identical
+copies (by md5) of the pipeline's own outputs. `plot_votu_vs_cells.R` exits with status 0
+and does nothing while `karenia_cell_counts.csv` is blank, so it cannot fail the stage.
+`--check` for this stage looks for `output/votus/votu_marker_genes.csv` and
+`output/Kbrevis_virome_tree.png`.
+
+**2. The step 10 summary files were copied out of scratch by hand.** These are
+`output/kbrevis_gvmags.{table.tsv,full_output.txt,phylogeny_summary.txt}` and
+`output/tree/marker_occupancy_raw.tsv`. On a clone nothing would recreate them, and
+`votu_marker_table.py` reads the last one, so stage 16 would have failed.
+`scripts/copy_results.slurm` (stage 12) now copies them. Each was checked identical
+(`cmp`) to its source in `~/scr10/data/kbrevis/phylogeny/`. Lines added after the step 11
+block:
+
+```bash
+PHY_SRC="$SRC/phylogeny"
+if [[ -d "$PHY_SRC" ]]; then
+    mkdir -p "$DEST/tree"
+    for f in kbrevis_gvmags.table.tsv kbrevis_gvmags.full_output.txt \
+             kbrevis_gvmags.phylogeny_summary.txt; do
+        [[ -s "$PHY_SRC/$f" ]] && cp "$PHY_SRC/$f" "$DEST/" && echo "[copy] phylogeny: $f"
+    done
+    [[ -s "$PHY_SRC/kbrevis_gvmags.table.tsv" ]] && \
+        cp "$PHY_SRC/kbrevis_gvmags.table.tsv" "$DEST/tree/marker_occupancy_raw.tsv" \
+        && echo "[copy] phylogeny: marker occupancy -> tree/marker_occupancy_raw.tsv"
+else
+    echo "[copy] no $PHY_SRC yet; skipping the step 10 summary files"
+fi
+```
+
+**3. `--check` gave the wrong answer for stage 14.** It tested for
+`output/abundance/votu_abundance_long.tsv`, a file stage 14 has not written since it was
+rewritten to map against individual GVMAGs (section 17, 2026-11-23). It now tests for
+`gvmag_abundance_long.tsv`:
+
+```
+# before
+        14_abundance) [[ -s "$HERE/output/abundance/votu_abundance_long.tsv" ]] ;;
+# after
+        14_abundance) [[ -s "$HERE/output/abundance/gvmag_abundance_long.tsv" ]] ;;
+```
+
+**Tested** (all on dev, single-threaded, seconds):
+
+```bash
+bash -n run_pipeline.sh; bash -n scripts/copy_results.slurm      # syntax OK
+bash run_pipeline.sh --dry-run --only 16                          # prints the stage-16 job
+bash run_pipeline.sh --check                                      # 11-16 all DONE
+python3 -I scripts/votu_origin_table.py --out <scratch>/o.csv     # cmp: identical to output/votu_origin.csv
+python3 -I scripts/votu_marker_table.py --out <scratch>/m.csv     # cmp: identical to output/votus/votu_marker_genes.csv
+```
+
+Stage 16 was not submitted, because its outputs are already present and current.
+
+**Not reproducible from a clone: `scripts/my_plots.Rmd`.** This is the user's own R
+notebook, and it was deliberately not edited by the agent. It makes `votu_abundance.png`,
+`cell_counts.png` and `votu_cells.png` in `output/key_figures/`, plus the linear models.
+A clone cannot knit it as committed, for three reasons:
+
+1. Every path is absolute to the author's laptop (`/Users/isabelledanforth/...`).
+2. It reads the cell counts from the paper's `SupplementalData14.csv` in a Downloads
+   folder. That file is not in the repository; the natural home would be `metadata/`.
+3. The last chunk calls `lm(..., data = votu_cells_PV05)`, but `votu_cells_PV05` is never
+   created, so knitting stops with an error there. The chunk above it notes that vOTU19
+   (the only Pandoravirales vOTU) was removed.
+
+Its `ggsave()` calls write to the knitting directory, so the PNGs were moved into
+`output/` by hand. Until these are fixed, those three figures and the regressions are
+reproducible only on the author's machine.
 
 ## Total runtime
 

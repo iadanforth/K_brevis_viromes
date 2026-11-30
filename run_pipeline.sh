@@ -56,7 +56,7 @@ done
 # --- stage table: name | description | what proves it finished --------------------------
 STAGES=(00_envs 01_download 02_fastp 03_refs 04_clean 05a_assembly 05b_assembly 06_merge
         07_setup 08_gvmags 09_votus 10_phylogeny 11_tree 12_collect 13_itol 14_abundance
-        15_ani)
+        15_ani 16_figures)
 
 describe () {
     case "$1" in
@@ -77,6 +77,7 @@ describe () {
         13_itol)      echo "iTOL annotations + vOTU tree placement   -> output/tree/" ;;
         14_abundance) echo "CoverM abundance through time + figures  -> output/abundance/" ;;
         15_ani)       echo "ANI vs the published GVMAGs              -> output/*.csv" ;;
+        16_figures)   echo "tree + pipeline figures, vOTU tables     -> output/, key_figures/" ;;
     esac
 }
 
@@ -105,8 +106,9 @@ verify () {
         11_tree)      [[ -s "$SCRATCH/tree/kbrevis_gvmags.treefile" ]] ;;
         12_collect)   [[ -s "$HERE/output/tree/kbrevis_gvmags.treefile" ]] ;;
         13_itol)      [[ -s "$HERE/output/tree/votu_tree_context.tsv" ]] ;;
-        14_abundance) [[ -s "$HERE/output/abundance/votu_abundance_long.tsv" ]] ;;
+        14_abundance) [[ -s "$HERE/output/abundance/gvmag_abundance_long.tsv" ]] ;;
         15_ani)       [[ -s "$HERE/output/booker_gvmag_ani_summary.csv" ]] ;;
+        16_figures)   [[ -s "$HERE/output/votus/votu_marker_genes.csv" && -s "$HERE/output/Kbrevis_virome_tree.png" ]] ;;
         *) return 1 ;;
     esac
 }
@@ -254,6 +256,23 @@ Rscript scripts/plot_incubation_votu_timeseries.R output/abundance/votu_rollup.t
         a=$(submit_wrap   "15_ani" "$dep" fetch_booker "bash scripts/15_fetch_booker_gvmags.sh")
         b=$(submit_script "15_ani" "$a" scripts/15_booker_ani.slurm)
         echo "$b" ;;
+      16_figures)
+        # Added 2026-11-30 (prompt 75). These were run by hand from the README until now.
+        # Figures made by the user's own scripts/my_plots.Rmd are NOT produced here.
+        submit_wrap "$s" "$dep" figures_tables "
+python3 -I scripts/votu_origin_table.py
+python3 -I scripts/votu_marker_table.py
+module load $CONDA_MODULE
+eval \"\\\$(conda shell.bash hook)\"
+conda activate aniclustermap-env
+python3 -I scripts/plot_tree_figure.py --dpi 300
+python3 -I scripts/plot_pipeline_figure.py --out-dir output
+conda deactivate
+conda activate r-plot-env
+Rscript scripts/plot_votu_vs_cells.R output/abundance/votu_rollup.tsv output/abundance/karenia_cell_counts.csv output/abundance strict
+conda deactivate
+mkdir -p output/key_figures
+cp output/Kbrevis_virome_tree.png output/pipeline_overview.png output/votu_sample_matrix.png output/key_figures/" ;;
     esac
 }
 

@@ -1963,3 +1963,80 @@ Independent copies go from four to three.
 `scripts/10_gvmag_phylogeny.slurm`, `scripts/14_gvmag_reference.sh`,
 `output/votus/gvmags_votus.tsv`, `README.md` (new 09i, two output-table rows),
 `PROMPT_LOG.md`.
+
+---
+
+### 71. 2026-11-24 16:53 (US Eastern) — Claude Code (Opus 5)
+
+> Why was vOTU19 dropped from the IQTREE results?
+
+**Done:** Found that vOTU19 (and vOTU05) never reached IQ-TREE. `ncldv_markersearch` kept
+none of their seven marker hits because every hit fell below the tool's hard-coded
+per-marker bit-score cutoffs (e.g. vOTU19 TopoII 92.4 vs 500), so they got no block in the
+concatenated alignment (1,566 taxa in, 1,564 aligned). The cutoffs were not lowered. Added
+README Step 21, which corrects two earlier README claims: section 20a said this was not a
+threshold, and 10j/10k said the marker gene names could not be verified. It also explains
+that vOTU19 is a poor bin (64 contigs, N50 3.2 kb). Updated the "Not in the tree" note to
+match. No jobs submitted. *(Back-filled on 2026-11-30 in prompt 72; the original session
+treated this as a conceptual question and did not log it.)*
+**Files:** `README.md` (Step 21; in-place correction notes in 20a/10j), `output/tree/README.md`.
+
+---
+
+### 72. 2026-11-30 15:08 (US Eastern) — Claude Code (Opus 5.5)
+
+> I'm now revisiting this project. It looks like my original Claude window was closed. Please ensure that the following prompts are added to the prompt log as before.
+
+**Done:** Compared `PROMPT_LOG.md` with all five saved session transcripts. Entries 1–70 were
+complete. Back-filled the one missing turn that changed files (71). Left out, by the user's
+standing rules, the conceptual questions on 2026-11-24 (R normalization/`geom_line`, how to find
+vOTU1's marker genes) and 2026-11-25 (how many vOTUs match Booker et al. 2026), and the
+2026-11-24 prompt the user asked not to log. Updated the README Step 21 note that said the turn
+had no log entry.
+**Files:** `PROMPT_LOG.md`, `README.md` (one sentence in Step 21).
+
+---
+
+### 73. 2026-11-30 15:20 (US Eastern) — Claude Code (Opus 5.5)
+
+> [attached: SupplementalData1.csv, Booker et al. 2026 sample table, 16 rows]
+> Although the NCBI project associated with Booker et al. 2026 contains 20 samples, it looks like the authors in the paper only used 16 of these accessions. This means that I made a mistake in this pipeline. I did not need to be investigating samples not included in the table that I am attaching here. Consequently, Could you please update everything starting at the point where I began building the NCLDV phylogenies to not include those samples?
+
+**Done:** Mapped the table's SRX/SAMN accessions to runs. Four runs are not in the paper:
+SRR28004140 (CH2_Control_T0) and all three CH1 runs (SRR28004142/143/144). Only one GVMAG
+comes from them: SRR28004144_bin_70, which is the singleton vOTU06. Upstream steps are
+per-sample, and the step 10 reference set is unaffected. Before changing anything I asked
+whether to renumber the vOTUs and whether to re-run IQ-TREE (~36 h). The user interrupted,
+see 74. No files changed and no jobs submitted.
+**Files:** none.
+
+---
+
+### 74. 2026-11-30 15:28 (US Eastern) — Claude Code (Opus 5.5)
+
+> Ah ok, if it's just going to remove one vOTU then I think it is ok for our purposes. Renaming vOTUs at this stage is just going to get confusing.
+
+**Done:** Kept the analysis as it is: no re-run, and vOTU IDs unchanged. Added README Step 22,
+which records the run-to-paper accession map, the four extra runs, the fact that vOTU06 is
+the only result affected, and the decision. It also notes that restricted to the paper's
+samples there are 18 vOTUs (12 new, 6 matching), and that metaSPAdes job 700722
+(SRR28004142, excluded) doesn't need finishing.
+**Files:** `README.md` (Step 22), `PROMPT_LOG.md`.
+
+---
+
+### 75. 2026-11-30 15:31 (US Eastern) — Claude Code (Opus 5.5)
+
+> I think that several changes have been made since my last GitHub push. Could you please send everything that is relevant and not too big to the GitHub. Again, a person should be able to clone my repository and reproduce everything that I did using the pipeline script
+
+**Done:** All earlier commits were already on origin/main, so the only unpushed work was
+uncommitted. Audited `run_pipeline.sh` against every tracked script and fixed three gaps.
+(1) Added stage 16_figures, which runs the origin/marker tables, tree and pipeline figures
+and the cell plot, and refreshes three key_figures. (2) `copy_results.slurm` now copies the
+step 10 summary files and `marker_occupancy_raw.tsv`, which had been copied by hand.
+(3) Fixed the stale stage 14 `--check` target. Tested by syntax checks, a dry run,
+`--check`, and byte-identical re-runs of both table scripts. No jobs were submitted.
+`scripts/my_plots.Rmd` was not edited; README Step 23 lists why a clone can't knit it:
+Mac paths, `SupplementalData14.csv` not in the repo, and an undefined `votu_cells_PV05`.
+Committed and pushed to GitHub.
+**Files:** `run_pipeline.sh`, `scripts/copy_results.slurm`, `README.md` (runbook 16, Step 23), `PROMPT_LOG.md`; also committed the earlier uncommitted `output/tree/README.md`, `output/abundance/incubation_votu_timeseries.pdf` and Slurm logs.

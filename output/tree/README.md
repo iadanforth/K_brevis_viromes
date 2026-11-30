@@ -65,8 +65,26 @@ to test whether a reference falls inside those clades and dissolves them.
 
 ## Not in the tree
 
-**vOTU05 and vOTU19 are absent entirely.** They carried none of the seven marker genes, so
-`ncldv_markersearch` dropped them. vOTU05 is the open question: CheckV called it 100%
+**vOTU05 and vOTU19 are absent entirely.** Neither retained any of the seven marker genes,
+so `ncldv_markersearch` wrote no sequence block for them and they never reached IQ-TREE
+(1,566 taxa in, 1,564 in the alignment).
+
+Both did produce marker hits; both fell below `ncldv_markersearch`'s hard-coded per-marker
+bit-score cutoff (added 2026-11-24, corrects the earlier wording "carried none of the seven
+marker genes", and the claim in the project README section 20a that this was not a
+loosenable threshold):
+
+| taxon | marker | bit score | cutoff |
+|---|---|---|---|
+| vOTU19 | GVOGm0461 TopoII, 173 aa at HMM pos. 666-839 | 92.4 | 500 |
+| vOTU19 | GVOGm0760 A32, 26 aa | 12.9 | 80 |
+| vOTU05 | GVOGm0013 SFII, 323 aa | 84.9 | 160 |
+
+The cutoffs were deliberately not lowered: they are the tool author's published values, the
+paper used the tool as distributed, and a 173 aa fragment as a taxon's whole contribution to
+a 37,739-column alignment is ~99.5% missing data. See project README section 21 for the
+full reasoning and for why vOTU19's genes are fragments (64 contigs, N50 3.2 kb, ~2-3x
+coverage, 0 geNomad hallmarks). vOTU05 is the open question: CheckV called it 100%
 complete at 203 kb with no GVMAGs V2 relative, yet it has no core *Nucleocytoviricota*
 markers and no resolved order. Do not report it as a giant virus genome without more
 evidence.

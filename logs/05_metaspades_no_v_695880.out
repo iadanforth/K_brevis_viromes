@@ -863,3 +863,94 @@ mimalloc: warning: unable to allocate aligned OS memory directly, fall back to o
  35:45:28.305   156G / 403G  INFO    General                 (path_extenders.cpp        :  36)   Processed 989421 paths from 3298064 (30%)
  35:58:24.265   157G / 403G  INFO    General                 (path_extenders.cpp        :  34)   Processed 1048576 paths from 3298064 (31%)
  37:00:57.573   157G / 403G  INFO    General                 (path_extenders.cpp        :  36)   Processed 1319228 paths from 3298064 (40%)
+ 37:48:30.127   157G / 403G  INFO    General                 (path_extenders.cpp        :  36)   Processed 1649035 paths from 3298064 (50%)
+ 38:19:28.955   158G / 403G  INFO    General                 (path_extenders.cpp        :  36)   Processed 1978842 paths from 3298064 (60%)
+ 38:28:18.022   158G / 403G  INFO    General                 (path_extenders.cpp        :  34)   Processed 2097152 paths from 3298064 (63%)
+ 38:37:47.240   158G / 403G  INFO    General                 (path_extenders.cpp        :  36)   Processed 2308649 paths from 3298064 (70%)
+ 38:51:53.131   158G / 403G  INFO    General                 (path_extenders.cpp        :  36)   Processed 2638456 paths from 3298064 (80%)
+ 38:59:51.592   158G / 403G  INFO    General                 (path_extenders.cpp        :  36)   Processed 2968263 paths from 3298064 (90%)
+ 39:08:28.440   157G / 403G  INFO    General                 (launcher.cpp              : 264)   Finalizing paths
+ 39:08:28.628   157G / 403G  INFO    General                 (launcher.cpp              : 266)   Deduplicating paths
+ 39:11:18.296   157G / 403G  INFO    General                 (launcher.cpp              : 270)   Paths deduplicated
+ 39:11:18.498   157G / 403G  INFO   PEResolver               (pe_resolver.cpp           :  70)   Removing overlaps
+ 39:11:18.678   157G / 403G  INFO   PEResolver               (pe_resolver.cpp           :  80)   Marking overlaps
+ 39:11:18.858   157G / 403G  INFO   OverlapRemover           (overlap_remover.hpp       : 120)   Marking start/end overlaps
+ 39:18:51.216   157G / 403G  INFO   OverlapRemover           (overlap_remover.hpp       : 123)   Marking remaining overlaps
+ 39:26:27.958   157G / 403G  INFO   PEResolver               (pe_resolver.cpp           :  83)   Splitting paths
+ 39:26:44.996   160G / 403G  INFO   PEResolver               (pe_resolver.cpp           :  88)   Deduplicating paths
+ 39:28:51.018   157G / 403G  INFO   PEResolver               (pe_resolver.cpp           :  90)   Overlaps removed
+ 39:28:57.742   156G / 403G  INFO    General                 (launcher.cpp              : 287)   Paths finalized
+ 39:28:57.948   156G / 403G  INFO    General                 (launcher.cpp              : 482)   Closing gaps in paths
+ 39:29:03.326   157G / 403G  INFO    General                 (launcher.cpp              : 512)   Gap closing completed
+ 39:29:08.521   153G / 403G  INFO    General                 (launcher.cpp              : 320)   Traversing tandem repeats
+ 39:29:46.079   153G / 403G  INFO    General                 (launcher.cpp              : 330)   Traversed 5483 loops
+ 39:29:46.259   153G / 403G  INFO    General                 (launcher.cpp              : 264)   Finalizing paths
+ 39:29:46.435   153G / 403G  INFO    General                 (launcher.cpp              : 266)   Deduplicating paths
+ 39:29:48.363   153G / 403G  INFO    General                 (launcher.cpp              : 270)   Paths deduplicated
+ 39:29:48.543   153G / 403G  INFO   PEResolver               (pe_resolver.cpp           :  70)   Removing overlaps
+ 39:29:48.719   153G / 403G  INFO   PEResolver               (pe_resolver.cpp           :  80)   Marking overlaps
+ 39:29:48.897   153G / 403G  INFO   OverlapRemover           (overlap_remover.hpp       : 120)   Marking start/end overlaps
+ 39:29:53.032   153G / 403G  INFO   OverlapRemover           (overlap_remover.hpp       : 123)   Marking remaining overlaps
+ 39:29:57.280   153G / 403G  INFO   PEResolver               (pe_resolver.cpp           :  83)   Splitting paths
+ 39:29:59.192   153G / 403G  INFO   PEResolver               (pe_resolver.cpp           :  88)   Deduplicating paths
+ 39:30:01.781   153G / 403G  INFO   PEResolver               (pe_resolver.cpp           :  90)   Overlaps removed
+ 39:30:05.828   153G / 403G  INFO    General                 (launcher.cpp              : 287)   Paths finalized
+ 39:30:06.029   153G / 403G  INFO    General                 (launcher.cpp              : 701)   ExSPAnder repeat resolving tool finished
+ 39:30:08.702   149G / 403G  INFO   StageManager             (stage.cpp                 : 210)   STAGE == Contig Output (id: contig_output)
+ 39:30:09.065   149G / 403G  INFO    General                 (contig_output.hpp         :  20)   Outputting contigs to "/sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/before_rr.fasta"
+ 39:30:21.564   149G / 403G  INFO    General                 (contig_output_stage.cpp   : 159)   Writing GFA graph to "/sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/assembly_graph_with_scaffolds.gfa"
+ 39:30:32.450   149G / 403G  INFO    General                 (contig_output_stage.cpp   : 175)   Outputting FastG graph to "/sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/assembly_graph.fastg"
+ 39:31:04.493   149G / 403G  INFO    General                 (contig_output_stage.cpp   : 210)   Breaking scaffolds
+ 39:31:23.021   152G / 403G  INFO    General                 (contig_output_stage.cpp   : 101)   Outputting contigs to /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/final_contigs.fasta
+ 39:31:26.917   152G / 403G  INFO    General                 (contig_output_stage.cpp   : 107)   Outputting FastG paths to /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/final_contigs.paths
+ 39:31:43.367   150G / 403G  INFO    General                 (contig_output_stage.cpp   : 101)   Outputting contigs to /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/scaffolds.fasta
+ 39:31:46.995   150G / 403G  INFO    General                 (contig_output_stage.cpp   : 107)   Outputting FastG paths to /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/scaffolds.paths
+ 39:31:50.478   150G / 403G  INFO    General                 (contig_output_stage.cpp   : 114)   Populating GFA with scaffold paths
+ 39:31:53.660   149G / 403G  INFO    General                 (pipeline.cpp              : 305)   SPAdes finished
+ 39:37:20.334     1M / 403G  INFO    General                 (main.cpp                  : 131)   Assembling time: 39 hours 37 minutes 20 seconds
+
+===== K55 finished. 
+
+
+===== Copy files started. 
+
+
+== Running: /sciclone/home/iadanforth/.conda/envs/metaspades-env/bin/python3 /sciclone/home/iadanforth/.conda/envs/metaspades-env/share/spades/spades_pipeline/supplemetary/copy_files.py /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/before_rr.fasta /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/before_rr.fasta /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/assembly_graph_after_simplification.gfa /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/assembly_graph_after_simplification.gfa /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/final_contigs.fasta /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/contigs.fasta /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/first_pe_contigs.fasta /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/first_pe_contigs.fasta /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/strain_graph.gfa /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/strain_graph.gfa /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/scaffolds.fasta /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/scaffolds.fasta /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/scaffolds.paths /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/scaffolds.paths /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/assembly_graph_with_scaffolds.gfa /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/assembly_graph_with_scaffolds.gfa /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/assembly_graph.fastg /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/assembly_graph.fastg /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/K55/final_contigs.paths /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/contigs.paths
+
+
+===== Copy files finished. 
+
+
+===== Assembling finished. 
+
+
+===== Breaking scaffolds started. 
+
+
+== Running: /sciclone/home/iadanforth/.conda/envs/metaspades-env/bin/python3 /sciclone/home/iadanforth/.conda/envs/metaspades-env/share/spades/spades_pipeline/supplemetary/breaking_scaffolds_script.py --result_scaffolds_filename /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/scaffolds.fasta --misc_dir /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/misc --threshold_for_breaking_scaffolds 3
+
+
+===== Breaking scaffolds finished. 
+
+
+===== Terminate started. 
+
+
+===== Terminate finished. 
+
+ * Assembled contigs are in /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/contigs.fasta
+ * Assembled scaffolds are in /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/scaffolds.fasta
+ * Paths in the assembly graph corresponding to the contigs are in /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/contigs.paths
+ * Paths in the assembly graph corresponding to the scaffolds are in /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/scaffolds.paths
+ * Assembly graph is in /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/assembly_graph.fastg
+ * Assembly graph in GFA format is in /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/assembly_graph_with_scaffolds.gfa
+
+======= SPAdes pipeline finished.
+
+SPAdes log can be found here: /sciclone/home/iadanforth/scr10/data/kbrevis/contigs_no_v/SRR28004143/spades.log
+
+Thank you for using metaSPAdes! If you use it in your research, please cite:
+
+  Nurk, S., Meleshko, D., Korobeynikov, A. and Pevzner, P.A., 2017. metaSPAdes: a new versatile metagenomic assembler. Genome research, 27(5), pp.824-834.
+  doi.org/10.1101/gr.213959.116
+
