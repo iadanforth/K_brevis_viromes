@@ -16,3 +16,8 @@ __pycache__/
 # scripts/11_gvmag_tree.slurm.orig are kept on disk, untracked.
 *.bak
 *.orig
+
+# The paper's supplementary methods (Booker et al. 2026, Supplemental_Material_12242025.docx,
+# 58 MB). Too big for the repository, and a clone can download it from the journal. It is
+# kept on disk in metadata/ for reference; no script reads it.
+metadata/*.docx

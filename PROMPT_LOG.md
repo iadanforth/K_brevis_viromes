@@ -2040,3 +2040,38 @@ step 10 summary files and `marker_occupancy_raw.tsv`, which had been copied by h
 Mac paths, `SupplementalData14.csv` not in the repo, and an undefined `votu_cells_PV05`.
 Committed and pushed to GitHub.
 **Files:** `run_pipeline.sh`, `scripts/copy_results.slurm`, `README.md` (runbook 16, Step 23), `PROMPT_LOG.md`; also committed the earlier uncommitted `output/tree/README.md`, `output/abundance/incubation_votu_timeseries.pdf` and Slurm logs.
+
+---
+
+### 76. 2026-11-30 15:40 (US Eastern) — Claude Code (Opus 5.5)
+
+> ok, I have just added two files to the metadata folder
+
+**Done:** Made `scripts/my_plots.Rmd` knit from a clone. Paths are now relative to the repo
+root, it reads `metadata/SupplementalData14.csv`, and `ggsave` writes to
+`output/key_figures/`. `library(tidyverse)` became dplyr+tidyr, and the undefined
+`votu_cells_PV05` model is commented out. Added r-stringr, r-lubridate, r-janitor, r-knitr,
+r-rmarkdown and pandoc to `r-plot-env`; the setup script now updates existing envs.
+Knitting is added to stage 16. Ran env update job 123472 and test knit 123473 on kuro serial;
+both completed and the knit had no errors. The cluster-rendered PNGs were replaced with the
+user's Mac versions (Linux fonts clip one title). The 58 MB supplementary .docx is
+git-ignored. Committed and pushed.
+**Files:** `scripts/my_plots.Rmd`, `envs/r-plot-env.yml`, `envs/*.lock.yml`,
+`scripts/14_abundance_setup.slurm`, `run_pipeline.sh`, `.gitignore`,
+`metadata/SupplementalData14.csv`, `README.md` (Step 24, notes in 16/23), `PROMPT_LOG.md`.
+
+---
+
+### 77. 2026-11-30 15:49 (US Eastern) — Claude Code (Opus 5.5)
+
+> Could you also please update the way in which the phylogenetic tree was constructed so that vOTUs that were identified from environmental samples are colored in blue while those identified from incubation samples are colored in red? If these vOTUs are identical to those identified by Booker et al. 2026, could you add a star next to the vOTU label?
+
+**Done:** `plot_tree_figure.py` now colours each vOTU red (incubation, 11) or navy
+(environmental, 6), reading origin from `gvmags_votus.tsv`. Navy was used because the order
+ring's blue marks Imitervirales. A ★ marks the 6 vOTUs that are the same species as a
+Booker et al. 2026 vOTU (from `booker_gvmag_ani_by_votu.csv`; 99.4-100% ANI). The vOTU key
+moved into a second legend to clear the vOTU10 label. Rendered in kuro serial jobs 123474
+(draft) and 123475 (final), checked by eye, and copied to key_figures. Only the figure was
+redrawn; the tree itself was not rebuilt. Committed and pushed.
+**Files:** `scripts/plot_tree_figure.py`, `output/Kbrevis_virome_tree.{png,pdf}`,
+`output/key_figures/Kbrevis_virome_tree.png`, `README.md` (Step 25), `PROMPT_LOG.md`.

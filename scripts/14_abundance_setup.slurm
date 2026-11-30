@@ -27,7 +27,11 @@ eval "$(conda shell.bash hook)"
 
 for ENV in coverm-env r-plot-env; do
     if conda env list | awk '{print $1}' | grep -qx "$ENV"; then
-        echo "[setup] $ENV already exists"
+        # Update rather than skip (changed 2026-11-30, prompt 76): packages added to the
+        # .yml after the env was first built would otherwise never be installed. Without
+        # --prune nothing already installed is removed; if nothing is missing this is a no-op.
+        echo "[setup] $ENV already exists; adding anything new in envs/$ENV.yml"
+        conda env update -n "$ENV" -f "$REPO/envs/$ENV.yml"
     else
         echo "[setup] creating $ENV from envs/$ENV.yml"
         conda env create -y -f "$REPO/envs/$ENV.yml"
@@ -44,7 +48,8 @@ coverm genome --help 2>&1 | grep -iE 'min-read-percent-identity|min-read-aligned
 conda deactivate
 
 conda activate r-plot-env
-Rscript -e 'cat("[setup] R", R.version.string, "\n"); for (p in c("ggplot2","readr","dplyr","tidyr","scales","viridisLite","patchwork")) cat(sprintf("  %-12s %s\n", p, as.character(packageVersion(p))))'
+Rscript -e 'cat("[setup] R", R.version.string, "\n"); for (p in c("ggplot2","readr","dplyr","tidyr","scales","viridisLite","patchwork","stringr","lubridate","janitor","knitr","rmarkdown")) cat(sprintf("  %-12s %s\n", p, as.character(packageVersion(p))))'
+echo "[setup] pandoc: $(pandoc --version | head -1)"
 conda deactivate
 
 echo "[setup] done"

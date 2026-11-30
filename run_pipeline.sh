@@ -258,7 +258,8 @@ Rscript scripts/plot_incubation_votu_timeseries.R output/abundance/votu_rollup.t
         echo "$b" ;;
       16_figures)
         # Added 2026-11-30 (prompt 75). These were run by hand from the README until now.
-        # Figures made by the user's own scripts/my_plots.Rmd are NOT produced here.
+        # Also knits the user's scripts/my_plots.Rmd (made portable 2026-11-30, prompt 76),
+        # which writes output/my_plots.html and three PNGs into output/key_figures/.
         submit_wrap "$s" "$dep" figures_tables "
 python3 -I scripts/votu_origin_table.py
 python3 -I scripts/votu_marker_table.py
@@ -270,8 +271,9 @@ python3 -I scripts/plot_pipeline_figure.py --out-dir output
 conda deactivate
 conda activate r-plot-env
 Rscript scripts/plot_votu_vs_cells.R output/abundance/votu_rollup.tsv output/abundance/karenia_cell_counts.csv output/abundance strict
-conda deactivate
 mkdir -p output/key_figures
+Rscript -e 'rmarkdown::render(\"scripts/my_plots.Rmd\", output_dir = \"output\")'
+conda deactivate
 cp output/Kbrevis_virome_tree.png output/pipeline_overview.png output/votu_sample_matrix.png output/key_figures/" ;;
     esac
 }

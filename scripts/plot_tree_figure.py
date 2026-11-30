@@ -10,6 +10,17 @@ weak for publication. This script redraws the same tree from
 `output/tree/kbrevis_gvmags.treefile` with full control over type size and line weight, so
 the figure is reproducible and can be tuned without a round trip through a web tool.
 
+VOTU COLOURS AND STARS (added 2026-11-30, prompt 77)
+----------------------------------------------------
+Each vOTU is coloured by where it was assembled: RED for vOTUs recovered from the
+incubation experiments, NAVY for vOTUs recovered from the environmental (field) samples.
+Every vOTU's members all come from one kind of sample, so this is unambiguous; the script
+stops if a vOTU ever mixes the two. Navy, not a mid blue, because the order ring already
+uses Okabe-Ito blue (#0072B2) for Imitervirales, the order most vOTUs fall in.
+A star after the label marks a vOTU that is the same species as one published by
+Booker et al. 2026 (MIUViG: >=95% ANI over >=85% of the shorter genome, from step 15's
+output/booker_gvmag_ani_by_votu.csv; the observed matches are 99.4-100% ANI).
+
 WHAT IS DRAWN
 -------------
 A circular phylogram of all 1,564 taxa in the alignment: 1,547 reference genomes from
@@ -31,6 +42,8 @@ INPUTS
   output/tree/kbrevis_gvmags.treefile      IQ-TREE maximum-likelihood tree, Newick
   output/tree/itol_order_colorstrip.txt    taxon -> colour, order  (written by
                                            make_itol_annotations.py)
+  output/votus/gvmags_votus.tsv            vOTU -> incubation / environmental (step 09)
+  output/booker_gvmag_ani_by_votu.csv      vOTU -> matches a published vOTU? (step 15)
 OUTPUT
   output/Kbrevis_virome_tree.{png,pdf}
 
@@ -39,6 +52,7 @@ Run (matplotlib lives in aniclustermap-env):
     python3 -I scripts/plot_tree_figure.py
 """
 import argparse
+import csv
 import math
 import re
 from collections import namedtuple
@@ -49,7 +63,10 @@ import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection, PatchCollection
 from matplotlib.patches import Wedge, Patch
 
-VOTU_RED = "#D7191C"      # saturated, prints well, distinct from every order colour
+VOTU_RED = "#D7191C"      # incubation vOTUs: saturated, prints well
+VOTU_BLUE = "#0B2A6F"     # environmental vOTUs: navy, distinct from the ring's #0072B2/#56B4E9
+SET_COLOUR = {"incubation": VOTU_RED, "environmental": VOTU_BLUE}
+STAR = "\u2605"           # black star, present in matplotlib's bundled DejaVu Sans
 REF_GREY = "#9A9A9A"
 INK, MUTED, PAPER = "#1A1A1A", "#4A4A4A", "#FFFFFF"
 
@@ -157,10 +174,31 @@ def read_orders(path):
     return colour, label, legend
 
 
+def read_votu_sets(path):
+    """vOTU -> 'incubation' or 'environmental', from the sample_set column of step 09's
+    table. Refuses to guess if a vOTU has members of both kinds."""
+    sets = {}
+    with open(path) as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            sets.setdefault(r["votu"], set()).add(r["sample_set"])
+    mixed = sorted(v for v, s in sets.items() if len(s) > 1)
+    if mixed:
+        raise SystemExit(f"vOTUs with both incubation and environmental members: {mixed}; "
+                         f"decide how to colour them before drawing")
+    return {v: s.pop() for v, s in sets.items()}
+
+
+def read_booker_matches(path):
+    with open(path) as fh:
+        return {r["our_votu"] for r in csv.DictReader(fh) if r["matches_published"] == "yes"}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", default="output/tree/kbrevis_gvmags.treefile")
     ap.add_argument("--orders", default="output/tree/itol_order_colorstrip.txt")
+    ap.add_argument("--votus", default="output/votus/gvmags_votus.tsv")
+    ap.add_argument("--booker", default="output/booker_gvmag_ani_by_votu.csv")
     ap.add_argument("--out", default="output/Kbrevis_virome_tree")
     ap.add_argument("--dpi", type=int, default=400)
     a = ap.parse_args()
@@ -178,6 +216,15 @@ def main():
           f"covering {len(found)} vOTUs:")
     print("  " + " ".join(found))
 
+    votu_set = read_votu_sets(a.votus)
+    booker = read_booker_matches(a.booker)
+
+    def vname(lf):
+        return votu_re.search(lf.name).group(1)
+
+    def vcol(lf):
+        return SET_COLOUR[votu_set[vname(lf)]]
+
     # Red marks each vOTU's OWN terminal branch, not its lineage back to the root. Tracing
     # ancestors was tried first and is wrong for this figure: the 17 vOTUs sit in many
     # different clades, so their paths merge low down and turn most of the backbone red,
@@ -189,7 +236,7 @@ def main():
 
     # Build the branch segments. Each branch is an L in polar space: an arc at the parent's
     # radius spanning its children, then a radial line out to the child.
-    ref_seg, votu_seg = [], []
+    ref_seg, votu_seg, votu_cols = [], [], []
     stack = [root]
     while stack:
         nd = stack.pop()
@@ -202,8 +249,11 @@ def main():
         if nd.parent is not None:
             x0, y0 = nd.parent.radius * math.cos(nd.angle), nd.parent.radius * math.sin(nd.angle)
             x1, y1 = nd.radius * math.cos(nd.angle), nd.radius * math.sin(nd.angle)
-            sel = votu_seg if id(nd) in on_path else ref_seg
-            sel.append([(x0, y0), (x1, y1)])
+            if id(nd) in on_path:
+                votu_seg.append([(x0, y0), (x1, y1)])
+                votu_cols.append(vcol(nd))
+            else:
+                ref_seg.append([(x0, y0), (x1, y1)])
 
     fig = plt.figure(figsize=(15, 15), dpi=a.dpi, facecolor=PAPER)
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_aspect("equal"); ax.set_axis_off()
@@ -215,7 +265,7 @@ def main():
     # crosses dense reference branches, then the red line on top.
     ax.add_collection(LineCollection(votu_seg, colors="white", linewidths=3.4,
                                      capstyle="round", zorder=3))
-    ax.add_collection(LineCollection(votu_seg, colors=VOTU_RED, linewidths=1.9,
+    ax.add_collection(LineCollection(votu_seg, colors=votu_cols, linewidths=1.9,
                                      capstyle="round", zorder=4))
 
     # A thin red leader from each vOTU tip out to the ring. The terminal branches alone are
@@ -226,7 +276,7 @@ def main():
         [[(lf.radius * math.cos(lf.angle), lf.radius * math.sin(lf.angle)),
           (r0_lead * math.cos(lf.angle), r0_lead * math.sin(lf.angle))]
          for lf in votu_leaves],
-        colors=VOTU_RED, linewidths=1.1, alpha=0.85, zorder=4))
+        colors=[vcol(lf) for lf in votu_leaves], linewidths=1.1, alpha=0.85, zorder=4))
 
     # Order annulus just outside the tips.
     r0 = rmax * 1.015
@@ -243,7 +293,8 @@ def main():
     dv = rmax * 0.055
     vw = [Wedge((0, 0), rv + dv, math.degrees(lf.angle - half * 2.6),
                 math.degrees(lf.angle + half * 2.6), width=dv) for lf in votu_leaves]
-    ax.add_collection(PatchCollection(vw, facecolors=VOTU_RED, edgecolors="none", zorder=6))
+    ax.add_collection(PatchCollection(vw, facecolors=[vcol(lf) for lf in votu_leaves],
+                                      edgecolors="none", zorder=6))
 
     # vOTU labels outside the ring, rotated to read outward. Several vOTUs are near
     # neighbours in the tree, so their labels would print on top of each other at the tip
@@ -267,14 +318,16 @@ def main():
 
     rl = rv + dv + rmax * 0.025
     for lf in votu_leaves:
-        name = votu_re.search(lf.name).group(1)
+        name = vname(lf)
+        if name in booker:
+            name = f"{name} {STAR}"
         ang = label_angle[id(lf)]
         deg = math.degrees(ang) % 360
         flip = 90 < deg < 270
         ax.text(rl * math.cos(ang), rl * math.sin(ang), name,
                 rotation=deg + 180 if flip else deg,
                 rotation_mode="anchor", ha="right" if flip else "left", va="center",
-                fontsize=13, fontweight="bold", color=VOTU_RED, zorder=7)
+                fontsize=13, fontweight="bold", color=vcol(lf), zorder=7)
 
     lim = rl + rmax * 0.20
     ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim)
@@ -284,18 +337,33 @@ def main():
     used = {order_label.get(norm(lf.name), "") for lf in leaves}
     handles = [Patch(facecolor=c, edgecolor="none", label=l)
                for l, c in legend if l in used and "vOTU" not in l]
-    handles.append(Patch(facecolor=VOTU_RED, edgecolor="none",
-                         label=f"K. brevis vOTU ({len(found)} of 19)"))
+    n_inc = sum(votu_set[v] == "incubation" for v in found)
+    n_env = len(found) - n_inc
+    n_star = len(booker & set(found))
+    # The vOTU key is a second legend in the empty top-right corner; stacking it under the
+    # order legend made that box tall enough to cover the vOTU10 label.
+    votu_handles = [
+        Patch(facecolor=VOTU_RED, edgecolor="none", label=f"Incubation ({n_inc})"),
+        Patch(facecolor=VOTU_BLUE, edgecolor="none", label=f"Environmental ({n_env})"),
+        plt.Line2D([], [], linestyle="none", marker="*", markersize=17, color=INK,
+                   label=f"Same species as in\nBooker et al. 2026 ({n_star})"),
+    ]
     # framealpha=1: matplotlib's default 0.8 let the colour ring show through the legend
     # box where the two overlap, which reads as a printing fault.
     leg = ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.995),
                     frameon=True, framealpha=1.0, facecolor=PAPER, fontsize=15,
                     title="Viral order", title_fontsize=17, labelspacing=0.55,
                     handlelength=1.6, borderpad=0.9, handleheight=1.1)
-    leg.get_frame().set_edgecolor("#CCCCCC"); leg.get_frame().set_linewidth(1.0)
-    leg.get_title().set_fontweight("bold"); leg.get_title().set_color(INK)
-    for t in leg.get_texts():
-        t.set_color(INK)
+    ax.add_artist(leg)
+    leg2 = ax.legend(handles=votu_handles, loc="upper right", bbox_to_anchor=(0.995, 0.995),
+                     frameon=True, framealpha=1.0, facecolor=PAPER, fontsize=15,
+                     title=f"K. brevis vOTUs ({len(found)} of 19)", title_fontsize=17,
+                     labelspacing=0.55, handlelength=1.6, borderpad=0.9, handleheight=1.1)
+    for lg in (leg, leg2):
+        lg.get_frame().set_edgecolor("#CCCCCC"); lg.get_frame().set_linewidth(1.0)
+        lg.get_title().set_fontweight("bold"); lg.get_title().set_color(INK)
+        for t in lg.get_texts():
+            t.set_color(INK)
 
     # Scale bar: one unit is one substitution per site.
     bar = 0.5
@@ -316,8 +384,9 @@ def main():
 
     missing = sorted(set(f"vOTU{i:02d}" for i in range(1, 20)) - set(found))
     if missing:
-        print(f"\nNOT in the tree: {', '.join(missing)} - they carried none of the seven "
-              f"marker genes, so ncldv_markersearch dropped them (README 10j).")
+        print(f"\nNOT in the tree: {', '.join(missing)} - none of their marker-gene hits "
+              f"passed ncldv_markersearch's bit-score cutoffs, so they were dropped before "
+              f"alignment (README Step 21).")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,6 @@
+1564 taxa in the tree; 17 are ours, covering 17 vOTUs:
+  vOTU01 vOTU02 vOTU03 vOTU04 vOTU06 vOTU07 vOTU08 vOTU09 vOTU10 vOTU11 vOTU12 vOTU13 vOTU14 vOTU15 vOTU16 vOTU17 vOTU18
+wrote output/Kbrevis_virome_tree.png
+wrote output/Kbrevis_virome_tree.pdf
+
+NOT in the tree: vOTU05, vOTU19 - they carried none of the seven marker genes, so ncldv_markersearch dropped them (README 10j).

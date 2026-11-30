@@ -6390,8 +6390,8 @@ Writes the three CSVs in `output/` directly, so no separate collection step is n
 bash run_pipeline.sh --only 16      # origin + marker tables, tree + pipeline figures, key_figures/
 ```
 
-`scripts/my_plots.Rmd` (the user's own notebook) is not run by the pipeline. See Step 23
-for what it needs before a clone can knit it.
+Since Step 24 this stage also knits `scripts/my_plots.Rmd` (the user's own notebook) into
+`output/my_plots.html` and three of the `output/key_figures/` PNGs.
 
 ### R. What the 2026-11-19 reproducibility audit found
 
@@ -9145,7 +9145,8 @@ python3 -I scripts/votu_marker_table.py --out <scratch>/m.csv     # cmp: identic
 
 Stage 16 was not submitted, because its outputs are already present and current.
 
-**Not reproducible from a clone: `scripts/my_plots.Rmd`.** This is the user's own R
+**Not reproducible from a clone: `scripts/my_plots.Rmd`.** *(Resolved the same day; see
+Step 24.)* This is the user's own R
 notebook, and it was deliberately not edited by the agent. It makes `votu_abundance.png`,
 `cell_counts.png` and `votu_cells.png` in `output/key_figures/`, plus the linear models.
 A clone cannot knit it as committed, for three reasons:
@@ -9160,6 +9161,163 @@ A clone cannot knit it as committed, for three reasons:
 Its `ggsave()` calls write to the knitting directory, so the PNGs were moved into
 `output/` by hand. Until these are fixed, those three figures and the regressions are
 reproducible only on the author's machine.
+
+### Step 24. Making `scripts/my_plots.Rmd` reproducible from a clone (2026-11-30)
+
+Done by Claude Code on 2026-11-30 (prompt 76 in `PROMPT_LOG.md`), after the user added
+`metadata/SupplementalData14.csv`. This closes the gap reported in Step 23.
+
+**What the notebook is.** `scripts/my_plots.Rmd` is the user's own R Markdown analysis. It
+draws three figures:
+- `votu_abundance.png`: the incubation-derived vOTUs in the environmental samples through
+  time, faceted by family.
+- `cell_counts.png`: *K. brevis*, diatom and other-protist cell counts at station 25S.
+- `votu_cells.png`: the vOTU abundances with the *K. brevis* counts on a second axis.
+
+It also fits linear models of *K. brevis* cell count against vOTU abundance. Knitting it
+runs every chunk in order and writes an HTML report, so the figures and the model
+summaries can be regenerated with one command.
+
+**New input: `metadata/SupplementalData14.csv`.** This is Booker et al. 2026 Supplemental
+Data 14, the ECOHAB phytoplankton counts (cells/L) for each monthly cruise at station 25S,
+counted by C. Heil. It has 5 title rows, then a header row, then one row per cruise. One
+extra row is an FWC dock sample (`FWC_HAB_Data_08092021`, Mote New Pass Dock), not station
+25S, and the notebook drops it with `slice(c(1:9, 11:12))`. It is committed (1.5 KB).
+`metadata/Supplemental_Material_12242025.docx`, the paper's 58 MB supplementary methods,
+was also added. It is git-ignored (`metadata/*.docx` in `.gitignore`) because it is too
+large for the repository and no script reads it.
+
+**Edits to the notebook.** Only the plumbing was changed; the analysis itself is unchanged.
+Before/after:
+
+```
+# before
+knitr::opts_knit$set(root.dir = "/Users/isabelledanforth/K_brevis_viromes")
+read.csv("/Users/isabelledanforth/K_brevis_viromes/output/abundance/incubation_votu_abundance.csv")
+read.csv("/Users/isabelledanforth/Downloads/ycag051_supplementary_material/SupplementalData14.csv", skip = 5)
+ggsave("votu_abundance.png", ...)      # likewise cell_counts.png, votu_cells.png
+library(tidyverse)
+lm_PV05 <- lm(k_brevis ~ abundance_pct, data = votu_cells_PV05)
+summary(lm_PV05)
+# after
+knitr::opts_knit$set(root.dir = normalizePath(".."))   # repo root; the .Rmd is in scripts/
+read.csv("output/abundance/incubation_votu_abundance.csv")
+read.csv("metadata/SupplementalData14.csv", skip = 5)
+ggsave("output/key_figures/votu_abundance.png", ...)  # likewise the other two
+library(dplyr); library(tidyr)   # the parts of the tidyverse used here
+# lm_PV05 <- ...  (commented out, with a note: vOTU19, the only Pandoravirales
+# summary(lm_PV05)  vOTU, is filtered out earlier, so votu_cells_PV05 never exists)
+```
+
+The relative paths work on the author's Mac as well, provided it is knitted from RStudio
+or with `rmarkdown::render()`, both of which start in the notebook's folder. `library(tidyverse)`
+was replaced because the full tidyverse would pull roughly 80 more packages into
+`r-plot-env`, and the notebook uses only `dplyr` and `tidyr` functions after that line
+(`lubridate`, also part of the tidyverse, is already loaded above it).
+
+**Environment.** Six packages were added to `envs/r-plot-env.yml`: `r-stringr`,
+`r-lubridate`, `r-janitor`, `r-knitr`, `r-rmarkdown` and `pandoc`. They are unpinned, so
+conda picks versions compatible with the existing pins; the lock file records what was
+installed. Before this change, `scripts/14_abundance_setup.slurm` skipped an environment
+that already existed. It now runs `conda env update -n <env> -f envs/<env>.yml` (no
+`--prune`), so packages added to a `.yml` later actually get installed, and it prints the
+new packages' versions:
+
+```
+# before
+        echo "[setup] $ENV already exists"
+# after
+        echo "[setup] $ENV already exists; adding anything new in envs/$ENV.yml"
+        conda env update -n "$ENV" -f "$REPO/envs/$ENV.yml"
+```
+
+**Pipeline.** Stage 16_figures now also runs
+`Rscript -e 'rmarkdown::render("scripts/my_plots.Rmd", output_dir = "output")'` in
+`r-plot-env`. That writes `output/my_plots.html` (untracked, like the rest of `output/`)
+and the three PNGs into `output/key_figures/`.
+
+**Run and tested (kuro `serial`, chosen by `~/hpc/best_cluster.sh`):**
+
+```bash
+( module purge; module load slurm/kuro; sbatch -p serial -N 1 -c 8 --mem=24G -t 2:00:00 \
+    scripts/14_abundance_setup.slurm )                                  # job 123472
+( module purge; module load slurm/kuro; sbatch -p serial -N 1 -c 1 --mem=4G -t 30:00 \
+    --dependency=afterok:123472 -J render_my_plots \
+    -o /sciclone/home/iadanforth/K_brevis_viromes/logs/render_my_plots_%j.out \
+    -e /sciclone/home/iadanforth/K_brevis_viromes/logs/render_my_plots_%j.err \
+    --wrap "set -euo pipefail; cd /sciclone/home/iadanforth/K_brevis_viromes; module load miniforge3; \
+            eval \"\$(conda shell.bash hook)\"; conda activate r-plot-env; \
+            Rscript -e 'rmarkdown::render(\"scripts/my_plots.Rmd\", output_dir = \"output\")'" )  # job 123473
+```
+
+- **Job 123472** completed in 55 s. It installed R 4.4.3 with stringr 1.6.0, lubridate
+  1.9.5, janitor 2.2.1, knitr 1.52, rmarkdown 2.32 and pandoc 3.14. The coverm-env lock
+  file changed only in `ca-certificates`.
+- **Job 123473** completed in 11 s. It knitted all chunks without error and wrote
+  `output/my_plots.html`.
+
+**Caveat: font metrics.** The figures drawn on the cluster have the same data and styling
+as the author's. However, the Linux fonts are wider than the Mac's, so the long title of
+`votu_cells.png` runs off the right edge ("...through tim"). The author's Mac-rendered PNGs
+were therefore restored in `output/key_figures/` and remain the committed versions. A clone
+re-running stage 16 will overwrite them with cluster renders. Shorter titles or a smaller
+`title` size would fix that.
+
+### Step 25. Tree figure: vOTUs coloured by origin, stars for Booker et al. matches (2026-11-30)
+
+Done by Claude Code on 2026-11-30 (prompt 77 in `PROMPT_LOG.md`). File:
+`scripts/plot_tree_figure.py`. Output: `output/Kbrevis_virome_tree.{png,pdf}`, copied to
+`output/key_figures/`.
+
+**What changed in the figure.** Each vOTU's branch, leader line, ring wedge and label is
+now coloured by where the vOTU was assembled:
+- **red** (`#D7191C`, unchanged) for the incubation experiments (11 vOTUs in the tree);
+- **navy** (`#0B2A6F`) for the environmental field samples (6 vOTUs).
+
+Earlier, all 17 vOTUs were red. A **★** after a label marks a vOTU that is the same
+species as one published by Booker et al. 2026. "Same species" is the MIUViG standard
+used in step 15: at least 95% average nucleotide identity over at least 85% of the shorter
+genome. The six matches (vOTU02, 03, 07, 08, 12 and 17) are all incubation vOTUs, at
+99.4-100% ANI. The vOTU key moved out of the "Viral order" legend into a second legend in
+the top-right corner, because the combined legend had grown tall enough to cover the
+vOTU10 label.
+
+**Why navy and not a mid blue.** The order ring uses the Okabe-Ito colour-blind-safe
+palette, whose blue (`#0072B2`) marks Imitervirales, the order around most of the vOTUs.
+A mid blue would have disappeared against it. Navy is much darker than both of the ring's
+blues, so it stays distinct, and red/navy remains readable with red-green colour blindness.
+
+**Where the labels come from.** No values are typed into the script:
+- **Origin:** the `sample_set` column of `output/votus/gvmags_votus.tsv` (step 09). The
+  script stops if a vOTU ever has both incubation and environmental members, rather than
+  silently picking a colour. At present none do.
+- **Stars:** `matches_published == "yes"` in `output/booker_gvmag_ani_by_votu.csv`
+  (step 15).
+
+Both inputs are command-line options (`--votus`, `--booker`) with those defaults. The
+message the script prints about vOTU05/vOTU19 was also corrected to match Step 21. They
+did have marker hits, but none passed `ncldv_markersearch`'s bit-score cutoffs.
+
+**Caveat.** "Incubation" here follows this project's nine-run incubation list, so the red
+set includes vOTU06, which comes from a CH1 run that Booker et al. did not analyse (Step
+22). The star is a species-level match (≥95% ANI), not proof of identical genomes, although
+the observed ANI (99.4-100%) is close to identical.
+
+**Run and tested (kuro `serial`, 1 core):**
+
+```bash
+( module purge; module load slurm/kuro; sbatch -p serial -N 1 -c 1 --mem=4G -t 20:00 -J plot_tree_figure \
+    -o /sciclone/home/iadanforth/K_brevis_viromes/logs/plot_tree_figure_%j.out \
+    -e /sciclone/home/iadanforth/K_brevis_viromes/logs/plot_tree_figure_%j.err \
+    --wrap "set -euo pipefail; cd /sciclone/home/iadanforth/K_brevis_viromes; module load miniforge3; \
+            eval \"\$(conda shell.bash hook)\"; conda activate aniclustermap-env; \
+            python3 -I scripts/plot_tree_figure.py --dpi 300" )
+cp output/Kbrevis_virome_tree.png output/key_figures/
+```
+
+Job 123474 (first draft; its legend covered the vOTU10 label) and job 123475 (final)
+each completed in about 11 s. The final image was checked by eye: 17 vOTUs, 11 red and 6
+navy, stars on the six matches, and no label overlaps.
 
 ## Total runtime
 

@@ -7,7 +7,9 @@ output: html_document
 
 ```{r setup, include=FALSE}
 #rm(list=ls())
-knitr::opts_knit$set(root.dir = "/Users/isabelledanforth/K_brevis_viromes")
+# Paths below are relative to the repository root, so this knits on any machine.
+# The notebook lives in scripts/, so the root is one level up.
+knitr::opts_knit$set(root.dir = normalizePath(".."))
 ```
 
 
@@ -15,7 +17,7 @@ knitr::opts_knit$set(root.dir = "/Users/isabelledanforth/K_brevis_viromes")
 ```{r}
 #file.choose()
 library(dplyr)
-votu_abundance <- read.csv("/Users/isabelledanforth/K_brevis_viromes/output/abundance/incubation_votu_abundance.csv") %>%
+votu_abundance <- read.csv("output/abundance/incubation_votu_abundance.csv") %>%
   dplyr::select(votu, sample, collection_date, abundance_pct, family, breadth)
 
 # REMOVE VOTU19 (IQ-TREE analysis shows it is not a member of the Pandoravirales)
@@ -84,7 +86,7 @@ votu_abundance_plot <- ggplot(votu_abundance, aes(collection_date, abundance_pct
     title = element_text(size = 30)
   )
 votu_abundance_plot
-ggsave("votu_abundance.png", votu_abundance_plot, dpi = 300, width = 15, height = 9.00, units = "in")
+ggsave("output/key_figures/votu_abundance.png", votu_abundance_plot, dpi = 300, width = 15, height = 9.00, units = "in")
 
 ```
 
@@ -95,7 +97,7 @@ ggsave("votu_abundance.png", votu_abundance_plot, dpi = 300, width = 15, height 
 library(janitor)
 library(stringr)
 library(lubridate)
-cell_ct <- read.csv("/Users/isabelledanforth/Downloads/ycag051_supplementary_material/SupplementalData14.csv", skip = 5) %>%
+cell_ct <- read.csv("metadata/SupplementalData14.csv", skip = 5) %>%
  clean_names() %>%
  dplyr::select(cruise, station, k_brevis, total_diatoms, total_other) %>%
  slice(c(1:9, 11:12)) %>%
@@ -153,7 +155,7 @@ cell_counts <- ggplot(data = cell_ct_long, mapping = aes(x = date, y = cell_coun
     title = element_text(size = 30)
   )
 cell_counts
-ggsave("cell_counts.png", cell_counts, dpi = 300, width = 15, height = 9.00, units = "in")
+ggsave("output/key_figures/cell_counts.png", cell_counts, dpi = 300, width = 15, height = 9.00, units = "in")
 
 ```
 
@@ -164,7 +166,7 @@ ggsave("cell_counts.png", cell_counts, dpi = 300, width = 15, height = 9.00, uni
 cell_ct_long <- cell_ct_long %>%
   rename(collection_date = date)
 
-library(tidyverse)
+library(dplyr); library(tidyr)   # the parts of the tidyverse used here
 library(lubridate)
 
 # One row per date, one column per phyto group
@@ -234,7 +236,7 @@ votu_plot <- ggplot(votu_abundance, aes(collection_date, abundance_pct)) +
     title = element_text(size = 30)
   )
   
-ggsave("votu_cells.png", votu_plot, dpi = 300, width = 15, height = 9.00, units = "in")
+ggsave("output/key_figures/votu_cells.png", votu_plot, dpi = 300, width = 15, height = 9.00, units = "in")
 
 
 # Now lets see if we can fit a linear model 
@@ -253,8 +255,10 @@ summary(lm_IM16)
 lm_IM14 <- lm(k_brevis ~ abundance_pct, data = votu_cells_IM14)
 summary(lm_IM14)
 
-lm_PV05 <- lm(k_brevis ~ abundance_pct, data = votu_cells_PV05)
-summary(lm_PV05)
+# Pandoravirales: not run. vOTU19 was the only Pandoravirales vOTU and is removed above,
+# so votu_cells_PV05 is never created and this model has no data.
+# lm_PV05 <- lm(k_brevis ~ abundance_pct, data = votu_cells_PV05)
+# summary(lm_PV05)
 
 lm3_full <- lm(k_brevis ~ abundance_pct*family*collection_date, data = votu_cells)
 summary(lm3_full)
