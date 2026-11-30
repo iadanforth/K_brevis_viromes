@@ -26,17 +26,27 @@ filters were used for subsequent metagenomic sequencing, as these would capture 
 to note that only very large viruses will be retained by a 0.22uM filter. This is why their analysis focused 
 on identifying giant viruses using a set of tools specifically designed for this purpose. 
 
-In tandem, the authors inoculated a culture of K. brevis bloom water that was either filtered 
-to only contain the viral fraction (VF, <0.22um filtrate) or viral and bacterial fraction (BVF, <1um filtrate). 
-After 8 or 15 days, 50mL of the culture was passed through 0.22um filters and total DNA was extracted from 
-these filters. The DNA samples were shipped to the University of Illinois at Urbana-Champaign Roy J. Carver 
-Biotechnology Center DNA Services Lab. Shotgun DNA libraries were prepared with the xGenTM ssDNA-Low Input 
-DNA library prep kit (IDT, IA, USA) with a target size of 150 bp paired-end reads. The libraries were pooled, 
-quantitated by qPCR, and sequenced on one NovaSeq 6000 SP lane (Illumina, CA, USA) for 151 cycles from both fragment 
-ends. 
+At the same time, the authors also collected 250mL of seawater from the Mote Marine Lab dock and 
+filtered it through 100um, 1um, 0.22um and 0.02um filters. 50mL of filtrate was collected from the water 
+that passed through a 1um filter and another 50mL of filtrate was collected from water passing through a 0.22um 
+filter. The water that passed through a 1um filter was designated as "bacteria and virus enriched", the water 
+passing through the 0.22um filter was designated as "virus enriched", and the water that passed through a 
+0.02um filter was designated as "nearly particle free". Each filtrate was then added to triplicate
+cultures of *K. brevis* cells at 1x10^7 cells/mL. Cultures were monitored for lysis for 15 days using 
+cell counts, photochemical efficiency measurements (Fv/Fm) and color changes. Once the cultures had
+lysed (15 days for virus enriched fractions and 8 days for bacteria + virus enriched fractions), the lysate 
+was passed through a 0.22um filter and DNA was extracted from this filter to identify the lytic 
+agents responsible for the lysis. Reads from environmental metagenmes were then mapped against the 
+giant virus OTUs that appeared in the incubation experiments to determine the relative abundance 
+of each viral OTU through time. 
 
-Giant virus "species" captured from the incubation experiment were then mapped against the reads from the environmental 
-samples to determine their prevalence through time. 
+The authors also explored the abundance of polinton-like viruses (virophages of giant viruses)
+and developed PCR primers to amplify vOTUs. PCR products were sent for Nanopore sequencing to 
+generate whole viral genomes. This was not explored in my analysis. 
+
+For a summary of the methods and key results of this project, see the RESULTS.md file in 
+~/K_brevis_viromes. Key figures can be found in ~/K_brevis_viromes/output/key_figures.
+
 
 ## Purpose: 
 In this project, I sought to re-analyze the metagenomes published by Booker et al. 2026 using 
@@ -45,8 +55,8 @@ be able to identify more viruses than they did by including the results of Vasqu
 this paper, the authors scanned public databases and used a novel gene prediction method that allowed 
 for alternative genetic codes. This significantly expanded giant virus databases (4 fold or 6 fold relative 
 to two previous studies). However, this paper was published after Booker et al. 2026, and so they were not able to 
-include this data. 
-
+include this data. I also sought to identify vOTUs from environmental metagenomes in addition to the 
+incubation experiments. The original authors did not generate vOTUs from environmental metagenomes. 
 
 ----------------------------------------------------------------------------------------
 

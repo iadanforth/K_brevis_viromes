@@ -35,6 +35,10 @@ class(votu_abundance$collection_date)
 votu_abundance <- votu_abundance %>%
   mutate(collection_date = ymd(collection_date))
 
+# remove march 2022 and sept 2021 
+votu_abundance <- votu_abundance %>%
+  filter(collection_date != "2022-03-08" & collection_date != "2021-09-01")
+
 # fix names of the families assigned to each vOTU
 votu_abundance <- votu_abundance %>%
   mutate(family = case_when(
@@ -114,7 +118,8 @@ cell_ct <- read.csv("metadata/SupplementalData14.csv", skip = 5) %>%
 # convert counts into numbers (currently characters)
 library(readr)
 cell_ct <- cell_ct %>%
-  mutate(across(c(k_brevis, total_diatoms, total_other), parse_number))
+  mutate(across(c(k_brevis, total_diatoms, total_other), parse_number)) %>%
+  filter(date != "2022-03-01" & date != "2021-09-01")   # remove march 2022 and sept 2021)
 
 # convert into tidy format
 library(tidyr)
