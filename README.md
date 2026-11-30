@@ -45,7 +45,7 @@ and developed PCR primers to amplify vOTUs. PCR products were sent for Nanopore 
 generate whole viral genomes. This was not explored in my analysis. 
 
 For a summary of the methods and key results of this project, see the RESULTS.md file in 
-~/K_brevis_viromes. 
+~/K_brevis_viromes. Key figures can be found in ~/K_brevis_viromes/output/key_figures.
 
 
 ## Purpose: 
