@@ -27,7 +27,8 @@
 # Usage:
 #   Rscript scripts/plot_votu_vs_cells.R <votu_rollup.tsv> <cells.csv> <out-dir> \
 #       [filter] [metric]
-#   filter: strict (default, >=95% read identity) | paper (CoverM defaults)
+#   filter: paper (default, and since 2026-11-30 the only arm: the paper's CoverM
+#           settings, --min-read-percent-identity 90 --min-read-aligned-percent 75)
 
 suppressPackageStartupMessages({
   library(readr); library(dplyr); library(tidyr); library(ggplot2); library(scales)
@@ -37,7 +38,7 @@ args <- commandArgs(trailingOnly = TRUE)
 if (length(args) < 3)
   stop("usage: plot_votu_vs_cells.R <votu_rollup.tsv> <cells.csv> <out-dir> [filter] [metric]")
 ab_csv <- args[1]; cell_csv <- args[2]; out_dir <- args[3]
-filt   <- if (length(args) >= 4) args[4] else "strict"
+filt   <- if (length(args) >= 4) args[4] else "paper"
 metric <- if (length(args) >= 5) args[5] else "relative_abundance_pct_sum"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 

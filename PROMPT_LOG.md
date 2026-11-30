@@ -2075,3 +2075,82 @@ moved into a second legend to clear the vOTU10 label. Rendered in kuro serial jo
 redrawn; the tree itself was not rebuilt. Committed and pushed.
 **Files:** `scripts/plot_tree_figure.py`, `output/Kbrevis_virome_tree.{png,pdf}`,
 `output/key_figures/Kbrevis_virome_tree.png`, `README.md` (Step 25), `PROMPT_LOG.md`.
+
+---
+
+### 78. 2026-11-30 16:05 (US Eastern) — Claude Code (Opus 5)
+
+> [attached: screenshot of Booker et al. 2026 Supplemental Materials, the CoverM sentence]
+> Ok hopefully this will be the last edit. I noticed that my relative abundance measurements don't look the same as those shown in the paper in Fig 4b. Could you ensure that these coverm calculations follow the descriptions from the Supplemental Materials (see attached)
+
+**Done:** Neither existing arm matched the published command. Replaced both with the paper's
+single arm (`--min-read-percent-identity 90 --min-read-aligned-percent 75
+--min-covered-fraction 0 --minimap2-parameters "-I 500M"`), keeping the name `paper`.
+Verified the flag is `--minimap2-parameters`, not the `--minimap2-params` the 0.7.0 man
+page shows. Updated the merge script, both R plots and `run_pipeline.sh` for one arm, moved
+the old tables aside, and re-mapped all 11 environmental samples (kuro serial, array 123479,
+11 tasks, all COMPLETED).
+**Files:** `scripts/14_gvmag_abundance.slurm`, `scripts/merge_gvmag_abundance.py`,
+`scripts/votu_sample_table.py`, `scripts/plot_votu_vs_cells.R`,
+`scripts/plot_gvmag_abundance.R`, `run_pipeline.sh`.
+
+---
+
+### 79. 2026-11-30 16:20 (US Eastern) — Claude Code (Opus 5)
+
+> Once this runs, please make sure that summary tables of relative abundance are also updated. These were later used in my_plots.rmd, so please make sure that everything gets updated there as well
+
+**Done:** Confirmed the rebuild chain covers every summary table and ends with the
+`my_plots.Rmd` knit, which reads `incubation_votu_abundance.csv`. The first merge job
+(123480) then FAILED: the script's summary print still unpacked exactly two filter arms. It
+had written the four tables but exited non-zero, so nothing downstream ran. Fixed the report
+to build its columns from `FILTERS` and resubmitted.
+**Files:** `scripts/merge_gvmag_abundance.py`.
+
+---
+
+### 80. 2026-11-30 16:35 (US Eastern) — Claude Code (Opus 5)
+
+> I am a little confused by what you mean by the fact that none of the incubation vOTUs were identified in metagenomes. Booker et al. 2026 were able to recover several of these vOTUs in their environmental metagenomes. Could you please verify that the environmental metagenomic reads are coming from files before contig assembly and the removal of non-giant virus contigs?
+
+**Done:** Verified the reads are pre-assembly: step 14 maps `clean/*_CLEAN.fastq`, which is
+SRA -> fastp -> bowtie2 host removal, with no assembly in the chain and no giant-virus
+filtering of reads. Files are FASTQ, 8.7-14 GB; bowtie2 saw 35.1M and 54.9M pairs for two
+samples against 42.7M and 56.6M raw in the paper's Supplemental Data 1; host removal
+discarded 0.01%. Also corrected my own misleading wording: "0 detections" is our 75% breadth
+rule, not absence. All 12 incubation vOTUs recruit reads, which is what the paper's Fig. 4
+plots. No files changed.
+**Files:** none.
+
+---
+
+### 81. 2026-11-30 17:05 (US Eastern) — Claude Code (Opus 5)
+
+> It looks like votu_abundance.png has been updated but votu_cells.png has not. Could you please do this? And please remove samples corresponding to March 2022 and September 2021? I don't know why, but Booker et al. 2026 do not show those samples in Fig 4
+
+**Done:** Neither figure had been updated - job 123491 was queued on a congested kuro with a
+start time of Dec 2, so I cancelled it. Added `EXCLUDED_SAMPLES` (SRR34748664, SRR34748663)
+to `plot_incubation_votu_timeseries.R`, which also writes the CSV `my_plots.Rmd` reads, so
+both notebook figures inherit it; repeated the filter for the cell-count overlay only.
+`cell_counts.png` left unfiltered. Found that `sbatch --wrap` runs under /bin/sh, where the
+bash-only conda hook dies (jobs 84043, 84045), so moved both inline bodies into script files.
+Reran: 84044 (14d) and 84046 (stage 16) both COMPLETED; all figures regenerated. While
+editing `run_pipeline.sh` I clobbered a line in `describe()` with a too-loose text match,
+caught it in `git diff` and restored it.
+**Files:** `scripts/14d_abundance_tables_figures.sh` (new),
+`scripts/16_figures_tables.sh` (new), `scripts/plot_incubation_votu_timeseries.R`,
+`scripts/my_plots.Rmd`, `run_pipeline.sh`.
+
+---
+
+### 82. 2026-11-30 17:02 (US Eastern) — Claude Code (Opus 5)
+
+> Ok thank you, please make sure that any figures generated in my_plots.rmd are updated accordingly and let me know when this completes
+
+**Done:** All three `my_plots.Rmd` figures and `my_plots.html` regenerated at 16:54 and
+confirmed changed by md5 against the previous copies (an earlier check showing stale
+timestamps was dev's NFS attribute cache). Documented everything in README Step 26, with
+"superseded" notes on sections 14h, 17d and 18, which quote the old numbers. Flagged two
+cosmetic problems in the knitted figures: the clipped title and the legend overlapping data
+in the Unclassified panel. Committed and pushed.
+**Files:** `README.md` (Step 26 + three correction notes), `PROMPT_LOG.md`.

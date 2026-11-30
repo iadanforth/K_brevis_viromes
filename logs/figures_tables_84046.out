@@ -1,0 +1,68 @@
+[16] vOTU origin table
+| vOTU   | Sample                                | Sample type   |
+|--------|---------------------------------------|---------------|
+| vOTU01 | SRR28004148                           | environmental |
+| vOTU02 | SRR28004137, SRR28004154              | incubation    |
+| vOTU03 | SRR28004137, SRR28004154              | incubation    |
+| vOTU04 | SRR34748664                           | environmental |
+| vOTU05 | SRR28004151                           | environmental |
+| vOTU06 | SRR28004144                           | incubation    |
+| vOTU07 | SRR28004154                           | incubation    |
+| vOTU08 | SRR28004137, SRR28004139, SRR28004154 | incubation    |
+| vOTU09 | SRR28004154                           | incubation    |
+| vOTU10 | SRR28004148                           | environmental |
+| vOTU11 | SRR28004138                           | incubation    |
+| vOTU12 | SRR28004137, SRR28004154              | incubation    |
+| vOTU13 | SRR28004137                           | incubation    |
+| vOTU14 | SRR28004151                           | environmental |
+| vOTU15 | SRR28004152                           | environmental |
+| vOTU16 | SRR28004148                           | environmental |
+| vOTU17 | SRR28004137, SRR28004154              | incubation    |
+| vOTU18 | SRR28004138, SRR28004139              | incubation    |
+| vOTU19 | SRR28004139                           | incubation    |
+
+19 vOTUs: 12 incubation, 7 environmental
+wrote output/votu_origin.csv
+[16] per-vOTU marker-gene table
+| vOTU   | set           | GVOGm0013 | GVOGm0023 | GVOGm0054 | GVOGm0172 | GVOGm0461 | GVOGm0760 | GVOGm0890 | n | tree |
+|--------|---------------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|---|------|
+| vOTU01 | environmental |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     | 7 | yes  |
+| vOTU02 | incubation    |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     | 7 | yes  |
+| vOTU03 | incubation    |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     | 7 | yes  |
+| vOTU04 | environmental |     Y     |     Y     |     Y     |     .     |     Y     |     Y     |     Y     | 6 | yes  |
+| vOTU05 | environmental |     .     |     .     |     .     |     .     |     .     |     .     |     .     | 0 | no   |
+| vOTU06 | incubation    |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     | 7 | yes  |
+| vOTU07 | incubation    |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     | 7 | yes  |
+| vOTU08 | incubation    |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     | 7 | yes  |
+| vOTU09 | incubation    |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     |     .     | 6 | yes  |
+| vOTU10 | environmental |     Y     |     Y     |     .     |     Y     |     Y     |     Y     |     Y     | 6 | yes  |
+| vOTU11 | incubation    |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     | 7 | yes  |
+| vOTU12 | incubation    |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     | 7 | yes  |
+| vOTU13 | incubation    |     Y     |     .     |     .     |     .     |     .     |     Y     |     .     | 2 | yes  |
+| vOTU14 | environmental |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     |     .     | 6 | yes  |
+| vOTU15 | environmental |     Y     |     .     |     Y     |     Y     |     Y     |     Y     |     Y     | 6 | yes  |
+| vOTU16 | environmental |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     | 7 | yes  |
+| vOTU17 | incubation    |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     | 7 | yes  |
+| vOTU18 | incubation    |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     |     Y     | 7 | yes  |
+| vOTU19 | incubation    |     .     |     .     |     .     |     .     |     .     |     .     |     .     | 0 | no   |
+
+19 vOTUs x 7 markers
+  all 7 markers : 11
+  zero markers  : 2  (vOTU05, vOTU19) - not in the tree
+
+wrote output/votus/votu_marker_genes.csv
+[16] phylogeny figure
+1564 taxa in the tree; 17 are ours, covering 17 vOTUs:
+  vOTU01 vOTU02 vOTU03 vOTU04 vOTU06 vOTU07 vOTU08 vOTU09 vOTU10 vOTU11 vOTU12 vOTU13 vOTU14 vOTU15 vOTU16 vOTU17 vOTU18
+wrote output/Kbrevis_virome_tree.png
+wrote output/Kbrevis_virome_tree.pdf
+
+NOT in the tree: vOTU05, vOTU19 - none of their marker-gene hits passed ncldv_markersearch's bit-score cutoffs, so they were dropped before alignment (README Step 21).
+[16] pipeline overview figure
+wrote output/pipeline_overview.png
+wrote output/pipeline_overview.pdf
+[16] copying headline figures into output/key_figures/
+  Kbrevis_virome_tree.png
+  pipeline_overview.png
+  votu_sample_matrix.png
+[16] done

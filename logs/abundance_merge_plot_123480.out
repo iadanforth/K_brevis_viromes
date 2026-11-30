@@ -1,0 +1,7 @@
+286 rows = 26 GVMAGs x 11 samples x 1 filters
+presence rule: covered_fraction >= 75%
+
+[paper] 7 detections, 0 of them incubation GVMAGs
+
+per-GVMAG summary (max over the 11 environmental samples):
+  genome                             vOTU    set     paper reads  breadth | strict reads  breadth  det

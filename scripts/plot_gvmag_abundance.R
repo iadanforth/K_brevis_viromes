@@ -2,8 +2,11 @@
 # NOT RUN BY DEFAULT (2026-11-24, prompt 64). Its outputs,
 # output/abundance/gvmag_abundance_timeseries.{pdf,png}, were deleted at the user's
 # request and the call was removed from run_pipeline.sh and from the README's Commands
-# section. The script is kept because it is the only thing that draws the lenient-vs-strict
-# and abundance-vs-breadth comparison, and because the data it reads
+# section. SUPERSEDED IN PART (2026-11-30, prompt 78): step 14 now runs ONE filter arm,
+# the paper's published CoverM settings, so the lenient-vs-strict comparison this script
+# was kept for no longer has two arms to compare and its left/right facets collapse to a
+# single panel. The abundance-vs-breadth part still works. It is kept because the data it
+# reads
 # (output/abundance/gvmag_abundance.csv) is still produced by step 14. Run it by hand if
 # that comparison is wanted again:
 #
@@ -36,11 +39,10 @@
 #
 # WHY TWO COLUMNS
 # ---------------
-# Left: CoverM's defaults, which apply NO read-identity filter - the paper specifies no
-# settings, so this is the closest reading of what they did. Right: reads must match at
-# >=95% identity over >=75% of their length, the MIUViG species boundary and the same
-# cutoff that defined the vOTUs in step 09. The difference between the columns IS the
-# result: recruitment that vanishes under the identity filter was never this genome's.
+# WAS: left, CoverM's defaults; right, >=95% identity. Since 2026-11-30 step 14 runs only
+# the paper's own setting (>=90% identity over >=75% of the read), so there is one column.
+# To get the comparison back, add a second run_coverm call to 14_gvmag_abundance.slurm and
+# the arm's name to FILTERS in merge_gvmag_abundance.py.
 #
 # A METADATA CORRECTION, AND ONE HONESTY CONSTRAINT
 # -------------------------------------------------
@@ -73,9 +75,12 @@ INC <- "#D55E00"; ENV <- "#0072B2"; INK <- "#1A1A1A"; MUTED <- "#5A5A5A"
 d <- read_csv(in_csv, show_col_types = FALSE) %>%
   mutate(collection_date = as.Date(collection_date),
          detected = as.logical(detected),
-         filter_set = factor(filter_set, levels = c("paper", "strict"),
-                         labels = c("CoverM defaults (no identity filter)",
-                                    "≥95% read identity, ≥75% aligned")),
+         # One arm since 2026-11-30; droplevels() keeps the facet strip honest if a
+         # second arm is ever added back, and avoids an empty panel while there is one.
+         filter_set = droplevels(factor(filter_set,
+                         levels = c("paper", "strict"),
+                         labels = c("≥90% read identity, ≥75% aligned (Booker et al. 2026)",
+                                    "≥95% read identity, ≥75% aligned"))),
          set = factor(genome_source_set, levels = c("incubation", "environmental"),
                       labels = c("assembled from an incubation sample",
                                  "assembled from an environmental sample")))

@@ -4,14 +4,15 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=24G
-#SBATCH --time=3:00:00
+#SBATCH --time=2:00:00
 #SBATCH --array=1-11%4
 # Resources measured, not guessed. The previous per-vOTU version of this step (job 74276)
 # mapped each environmental sample against an 11 MB reference in well under 15 min on
-# 8 cores. This version maps against a 14 MB reference (26 genomes, not 19) and runs CoverM
-# TWICE per sample, so ~3x the work: 3 h is generous headroom, and `seff` after the run
-# should be used to shrink it. 24 GB is far more than CoverM needs for a 14 MB reference
-# with streamed reads. %4 keeps four tasks running without monopolising a shared node.
+# 8 cores. This version maps against a 14 MB reference (26 genomes, not 19) and, since
+# 2026-11-30, runs CoverM ONCE per sample (it used to run twice), so 2 h is generous
+# headroom; `seff` after the run should be used to shrink it. 24 GB is far more than CoverM
+# needs for a 14 MB reference with streamed reads. %4 keeps four tasks running without
+# monopolising a shared node.
 #SBATCH --mail-type=FAIL,END
 #SBATCH --mail-user=iadanforth@wm.edu
 #SBATCH --output=/sciclone/home/iadanforth/K_brevis_viromes/logs/14_gvmag_abundance_%A_%a.out
@@ -39,34 +40,48 @@
 # proportion of the genome with any coverage, which is what decides whether a genome is
 # actually PRESENT rather than merely attracting reads at a few conserved genes.
 #
-# TWO FILTER SETTINGS, RUN SIDE BY SIDE
-# -------------------------------------
-# The paper specifies no identity cutoff, no breadth cutoff, no version and no settings, so
-# "what they did" can only mean CoverM's defaults. Our previous run used a 95% identity
-# filter, and the two give answers that differ by 100-500x in recruited reads (README
-# section 14h). Rather than pick one and hide the other, each sample is mapped twice:
+# THE FILTER SETTINGS ARE THE PAPER'S, VERBATIM (changed 2026-11-30, prompt 78)
+# ----------------------------------------------------------------------------
+# Booker et al. 2026's Supplemental Materials give the exact command:
 #
-#   paper   CoverM defaults - NO read-identity filter, NO aligned-length filter.
-#           Faithful to Booker et al. This is the primary result.
-#   strict  --min-read-percent-identity 95 --min-read-aligned-percent 75
-#           95% ANI is the MIUViG species boundary and the same cutoff that defined the
-#           vOTUs in step 09, so a read must plausibly come from THIS virus rather than a
-#           relative. 75% aligned rejects reads matching only through a short conserved
-#           patch.
+#   "The relative abundance and coverage of environmental metagenomic reads recruited to
+#    each GVMAG was calculated using coverm v0.6.1 using options --min-read-percent-identity
+#    90 --min-read-aligned-percent 75 --min-covered-fraction 0 --minimap2-parameters -I 500M"
 #
-#           NOTE THE SCALE: CoverM 0.7.0 wants a PERCENTAGE here ("e.g. 95 for 95%"), not
-#           a fraction. Passing 0.95 is accepted silently and means 0.95% identity - i.e.
-#           no filtering at all - with no error to warn you. Verified against
-#           `coverm genome --full-help` for 0.7.0.
+# Until 2026-11-30 this script instead ran TWO arms of its own invention, because the
+# settings had not been found in the paper: `paper` (CoverM defaults, no filters at all)
+# and `strict` (identity 95, aligned 75). NEITHER matched the published method - the real
+# cutoff is 90, not 95 and not "none" - and the resulting relative abundances did not
+# resemble the paper's Fig. 4b. Both arms are replaced by this single, faithful one. The
+# arm keeps the name `paper` so downstream columns and figures are unchanged, but it now
+# genuinely is the paper's command.
 #
-# Comparing the two columns is the whole point: a genome whose recruitment collapses when
-# the identity filter is applied was recruiting reads from relatives, not from itself.
+#   --min-read-percent-identity 90   a read must match the genome over >=90% of its
+#                                    aligned bases. Looser than the 95% MIUViG species
+#                                    boundary, so reads from a close relative of a GVMAG
+#                                    still count; that is the authors' choice, not ours.
+#   --min-read-aligned-percent 75    >=75% of the read's bases must align, which rejects
+#                                    reads matching only through a short conserved patch.
+#   --min-covered-fraction 0         report raw values. CoverM's default (10) silently
+#                                    rewrites a genome's abundance to 0 when breadth is
+#                                    below 10%, baking a presence/absence threshold into
+#                                    the numbers. The 75% breadth rule is applied later, in
+#                                    merge_gvmag_abundance.py, so it stays explicit and
+#                                    changeable without re-mapping ~100 GB of reads.
+#   --minimap2-parameters "-I 500M"  minimap2's index batch size: load up to 500 Mbp of
+#                                    reference per index batch. Our reference is 14 MB, so
+#                                    this changes nothing here; it is passed anyway so the
+#                                    command matches the publication exactly.
 #
-# --min-covered-fraction 0 in BOTH runs: CoverM's default (10) silently rewrites a genome's
-# abundance to 0 when breadth is below 10%, which would bake a presence/absence threshold
-# into the raw numbers. Reporting raw values and applying the breadth rule later
-# (merge_gvmag_abundance.py) keeps the threshold explicit, documented and changeable
-# without re-mapping ~100 GB of reads.
+# NOTE THE SCALE: CoverM wants a PERCENTAGE for the two identity options ("e.g. 95 for
+# 95%"), not a fraction. Passing 0.90 is accepted silently and means 0.90% identity - i.e.
+# no filtering at all - with no error to warn you. Verified against
+# `coverm genome --full-help` for 0.7.0.
+#
+# VERSION DIFFERENCE, STATED PLAINLY: the paper used CoverM v0.6.1 and this project has
+# v0.7.0 (pinned in envs/coverm-env.yml). The four options above are spelled the same in
+# both. The flag is `--minimap2-parameters`; `--minimap2-params`, which the 0.7.0 man page
+# shows, is rejected by the binary (checked 2026-11-30).
 #
 # Breadth is requested as `covered_bases` plus `length`, NOT as a "covered_fraction"
 # method: CoverM 0.7.0 has no such method (its methods are relative_abundance, mean,
@@ -107,7 +122,7 @@ NAME="${SAMPLES[$((SLURM_ARRAY_TASK_ID - 1))]}"
 R1="$CLEAN/${NAME}_1_CLEAN.fastq"
 R2="$CLEAN/${NAME}_2_CLEAN.fastq"
 
-mkdir -p "$OUT/paper" "$OUT/strict"
+mkdir -p "$OUT/paper"
 [[ -d "$REF" ]] || { echo "No GVMAG reference ($REF); run scripts/14_gvmag_reference.sh first." >&2; exit 1; }
 NREF=$(ls "$REF"/*.fna 2>/dev/null | wc -l)
 [[ "$NREF" -gt 0 ]] || { echo "Reference dir $REF holds no .fna files" >&2; exit 1; }
@@ -128,6 +143,13 @@ coverm --version
 
 METHODS=(mean covered_bases length count rpkm tpm relative_abundance variance)
 
+# Booker et al. 2026, Supplemental Materials. Changing any of these changes the result, so
+# they live in one named array that is echoed into the log on every run.
+PAPER_OPTS=(--min-read-percent-identity 90
+            --min-read-aligned-percent 75
+            --min-covered-fraction 0
+            --minimap2-parameters "-I 500M")
+
 run_coverm () {
     local tag="$1"; shift
     local tsv="$OUT/$tag/${NAME}_coverm.tsv"
@@ -146,7 +168,6 @@ run_coverm () {
         --genome-fasta-directory "$REF" \
         --genome-fasta-extension fna \
         --methods "${METHODS[@]}" \
-        --min-covered-fraction 0 \
         --threads "$THREADS" \
         "$@" \
         --output-file "${tsv}.part"
@@ -154,11 +175,8 @@ run_coverm () {
     echo "[abund] wrote $tsv ($(wc -l < "$tsv") lines) in $((SECONDS - t0))s"
 }
 
-# Primary result: CoverM defaults, matching the paper's unspecified settings.
-run_coverm paper
-
-# Comparison: the MIUViG-consistent identity and alignment-length filters.
-run_coverm strict --min-read-percent-identity 95 --min-read-aligned-percent 75
+# The one result: the paper's published command.
+run_coverm paper "${PAPER_OPTS[@]}"
 
 conda deactivate
 echo "[abund] done $NAME"

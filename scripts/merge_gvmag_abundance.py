@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Merge CoverM's per-sample tables into tidy abundance tables, for both filter settings.
+"""Merge CoverM's per-sample tables into tidy abundance tables.
 
 Replaces merge_votu_abundance.py (2026-11-23, prompt 60 in PROMPT_LOG.md). The change:
-step 14 now maps against each individual GVMAG rather than against one representative per
-vOTU, following Booker et al. 2026's Methods ("...reads recruited to each GVMAG..."), and
-it runs CoverM twice per sample - once at CoverM's defaults ("paper") and once with a 95%
-read-identity filter ("strict"). This script reads both and writes them side by side.
+step 14 maps against each individual GVMAG rather than against one representative per
+vOTU, following Booker et al. 2026's Methods ("...reads recruited to each GVMAG...").
+
+ONE FILTER ARM (changed 2026-11-30, prompt 78). Step 14 used to run CoverM twice per
+sample - "paper" (CoverM defaults) and "strict" (95% read identity) - because the paper's
+settings had not been found. The Supplemental Materials give them exactly
+(--min-read-percent-identity 90 --min-read-aligned-percent 75 --min-covered-fraction 0
+--minimap2-parameters "-I 500M"), so there is now a single arm, still called "paper",
+which really is the paper's command. The `filter_set` column is kept, with the single
+value "paper", so every downstream table and figure keeps its shape; adding an arm back
+is a one-line change to FILTERS below plus a second run_coverm call in step 14.
 
 WHAT COVERM'S OUTPUT LOOKS LIKE
 -------------------------------
@@ -73,10 +80,10 @@ METHODS = [
     ("variance", "variance"),
 ]
 
-# The two filter settings run by step 14. Written to a column called `filter_set` rather
-# than `filter`: in R, a column named `filter` shadows dplyr's verb inside tidy-eval and
-# produces confusing failures.
-FILTERS = ["paper", "strict"]
+# The filter arms run by step 14, in the order they should appear in the output. Written
+# to a column called `filter_set` rather than `filter`: in R, a column named `filter`
+# shadows dplyr's verb inside tidy-eval and produces confusing failures.
+FILTERS = ["paper"]
 
 
 def parse_date(raw):
@@ -132,7 +139,8 @@ def fnum(d, key, default=0.0):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--coverm-dir", required=True,
-                   help="abundance/per_gvmag, holding paper/ and strict/ subdirectories")
+                   help="abundance/per_gvmag, holding one subdirectory per FILTERS arm "
+                        "(just paper/ since 2026-11-30)")
     p.add_argument("--manifest", required=True, help="gvmag_reference_manifest.tsv")
     p.add_argument("--sra-table", required=True, help="metadata/SraRunTable.csv")
     p.add_argument("--out-dir", required=True)
@@ -161,26 +169,26 @@ def main():
                 "depth": (row.get("Depth") or "").strip() or "NA",
             }
 
-    # Refuse to merge a half-finished run. The two filter arms are written by the same
-    # array task but one after the other, so mid-run the "paper" directory is ahead of
-    # "strict". Merging anyway produces a table that looks complete and is quietly wrong:
-    # a statistic like "max breadth across samples" silently drops the samples that have
-    # not landed, and a genome's own source sample going missing can turn a detection
-    # into an absence. Observed for real on 2026-11-23 during job 74013.
+    # Refuse to merge a half-finished run. Merging anyway produces a table that looks
+    # complete and is quietly wrong: a statistic like "max breadth across samples"
+    # silently drops the samples that have not landed, and a genome's own source sample
+    # going missing can turn a detection into an absence. Observed for real on 2026-11-23
+    # during job 74013, when two arms were running and one was ahead of the other.
     present = {}
     for filt in FILTERS:
         d = Path(a.coverm_dir) / filt
         present[filt] = {f.name.replace("_coverm.tsv", "") for f in d.glob("*_coverm.tsv")}
         if not present[filt]:
             raise SystemExit(f"No *_coverm.tsv in {d} - has step 14 finished?")
-    if present[FILTERS[0]] != present[FILTERS[1]]:
-        only = {f: sorted(present[f] - present[g])
-                for f, g in (FILTERS, FILTERS[::-1])}
+    # With more than one arm, every arm must cover the same samples. Written as a loop so
+    # FILTERS can hold one arm (the case since 2026-11-30) or several.
+    ragged = {f: sorted(present[f] ^ present[FILTERS[0]]) for f in FILTERS[1:]}
+    if any(ragged.values()):
         raise SystemExit(
             "The filter arms cover different samples, so step 14 is still running or a "
             "task failed:\n"
-            + "".join(f"  only in {f}: {', '.join(v) or '(none)'}\n"
-                      for f, v in only.items())
+            + "".join(f"  {f} differs from {FILTERS[0]} in: {', '.join(v) or '(none)'}\n"
+                      for f, v in ragged.items())
             + "Wait for the array to finish, or check logs/14_gvmag_abundance_*.err.")
     n_samples_expected = len(present[FILTERS[0]])
 
@@ -316,19 +324,23 @@ def main():
         print(f"[{filt}] {len(det)} detections, {len(inc)} of them incubation GVMAGs")
     print(f"\nper-GVMAG summary (max over the {n_samples_expected} "
           f"environmental samples):")
-    print(f"  {'genome':34s} {'vOTU':7s} {'set':6s} "
-          f"{'paper reads':>12s} {'breadth':>8s} | {'strict reads':>12s} {'breadth':>8s}  det")
+    # One block of columns per filter arm, built FROM FILTERS. This used to unpack exactly
+    # two arms, which crashed the whole job on 2026-11-30 (job 123480) once step 14 was cut
+    # to the single arm - after the tables had been written but before the downstream
+    # scripts ran. Driving the layout off FILTERS makes the report follow the data.
+    header = f"  {'genome':34s} {'vOTU':7s} {'set':6s}"
+    for filt in FILTERS:
+        header += f" | {filt + ' reads':>13s} {'breadth':>8s} {'det':>4s}"
+    print(header)
     for g in genomes:
         o = origin[g]
-        cells = []
+        line = f"  {g:34s} {o['votu']:7s} {o['source_set'][:4]:6s}"
         for filt in FILTERS:
             rs = [r for r in rows if r["genome"] == g and r["filter_set"] == filt]
-            cells.append((max((int(float(r["read_count"] or 0)) for r in rs), default=0),
-                          max((float(r["covered_fraction"]) for r in rs), default=0.0),
-                          sum(1 for r in rs if r["detected"] == "TRUE")))
-        (pr, pb, _), (sr, sb, sd) = cells
-        print(f"  {g:34s} {o['votu']:7s} {o['source_set'][:4]:6s} "
-              f"{pr:12d} {pb:8.3f} | {sr:12d} {sb:8.3f}  {sd}")
+            line += (f" | {max((int(float(r['read_count'] or 0)) for r in rs), default=0):13d}"
+                     f" {max((float(r['covered_fraction']) for r in rs), default=0.0):8.3f}"
+                     f" {sum(1 for r in rs if r['detected'] == 'TRUE'):4d}")
+        print(line)
     print(f"\nwrote {out_dir}/gvmag_abundance_long.tsv")
     print(f"wrote {out_dir}/gvmag_abundance.csv")
     print(f"wrote {out_dir}/votu_rollup.tsv")

@@ -17,6 +17,11 @@ knitr::opts_knit$set(root.dir = normalizePath(".."))
 ```{r}
 #file.choose()
 library(dplyr)
+# NOTE (2026-11-30): this CSV already EXCLUDES the Sept 2021 (SRR34748664) and Mar 2022
+# (SRR34748663) samples, so every figure below covers Dec 2020 - Aug 2021, the same months
+# as Booker et al. 2026 Fig. 4. The exclusion is made once, in
+# scripts/plot_incubation_votu_timeseries.R (EXCLUDED_SAMPLES), which writes this file.
+# The full 11-sample data is in output/abundance/votu_rollup.tsv.
 votu_abundance <- read.csv("output/abundance/incubation_votu_abundance.csv") %>%
   dplyr::select(votu, sample, collection_date, abundance_pct, family, breadth)
 
@@ -188,8 +193,13 @@ votu_cells_votu13 <- votu_cells %>%
 
 library(scales)
 
+# The cell counts come from the paper's SupplementalData14.csv, not from the vOTU CSV, so
+# the Sept 2021 / Mar 2022 exclusion has to be repeated here. Without it the dashed
+# K. brevis line would run past the last vOTU point. cell_counts.png above is NOT filtered:
+# it is the full environmental time series, not part of Fig. 4.
+DROP_DATES <- as.Date(c("2021-09-01", "2022-03-01"))
 kb <- cell_ct_long %>%
-  filter(phyto_group == "k_brevis") %>%
+  filter(phyto_group == "k_brevis", !collection_date %in% DROP_DATES) %>%
   mutate(cell_count_plot = pmax(cell_count, 1))   # log scale can't show 0, so floor at 1 cell
 
 # Scaling factor: puts the K. brevis peak at the height of the highest vOTU value

@@ -38,7 +38,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--votus", required=True, help="gvmags_votus.tsv from step 09")
     p.add_argument("--coverm-dir", required=True,
-                   help="abundance/per_gvmag/strict (or .../paper)")
+                   help="abundance/per_gvmag/paper (the paper's CoverM settings)")
     p.add_argument("--sra-table", required=True)
     p.add_argument("--incubation", required=True,
                    help="comma-separated incubation sample accessions")

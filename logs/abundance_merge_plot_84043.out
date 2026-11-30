@@ -1,0 +1,45 @@
+286 rows = 26 GVMAGs x 11 samples x 1 filters
+presence rule: covered_fraction >= 75%
+
+[paper] 7 detections, 0 of them incubation GVMAGs
+
+per-GVMAG summary (max over the 11 environmental samples):
+  genome                             vOTU    set    |   paper reads  breadth  det
+  SRR28004137__SRR28004137_bin_10    vOTU17  incu   |            27    0.008    0
+  SRR28004137__SRR28004137_bin_11    vOTU13  incu   |           388    0.098    0
+  SRR28004137__SRR28004137_bin_2     vOTU08  incu   |           134    0.007    0
+  SRR28004137__SRR28004137_bin_21    vOTU02  incu   |           130    0.004    0
+  SRR28004137__SRR28004137_bin_32    vOTU12  incu   |            64    0.017    0
+  SRR28004137__SRR28004137_bin_6     vOTU03  incu   |           254    0.029    0
+  SRR28004138__SRR28004138_bin_37    vOTU11  incu   |            16    0.003    0
+  SRR28004138__SRR28004138_bin_51    vOTU18  incu   |           242    0.042    0
+  SRR28004139__SRR28004139_bin_22    vOTU08  incu   |           140    0.004    0
+  SRR28004139__SRR28004139_bin_36    vOTU18  incu   |           220    0.041    0
+  SRR28004139__SRR28004139_bin_7     vOTU19  incu   |           519    0.089    0
+  SRR28004144__SRR28004144_bin_70    vOTU06  incu   |          1038    0.145    0
+  SRR28004148__SRR28004148_bin_1     vOTU01  envi   |        179658    0.999    1
+  SRR28004148__SRR28004148_bin_29    vOTU16  envi   |        131263    1.000    1
+  SRR28004148__SRR28004148_bin_93    vOTU10  envi   |         54605    1.000    1
+  SRR28004151__SRR28004151_bin_1     vOTU14  envi   |         35076    1.000    1
+  SRR28004151__SRR28004151_bin_29    vOTU05  envi   |        195139    1.000    1
+  SRR28004152__SRR28004152_bin_36    vOTU15  envi   |         42410    1.000    1
+  SRR28004154__SRR28004154_bin_22    vOTU02  incu   |            32    0.004    0
+  SRR28004154__SRR28004154_bin_23    vOTU08  incu   |           136    0.006    0
+  SRR28004154__SRR28004154_bin_24    vOTU09  incu   |           502    0.103    0
+  SRR28004154__SRR28004154_bin_25    vOTU03  incu   |            39    0.007    0
+  SRR28004154__SRR28004154_bin_6     vOTU17  incu   |            80    0.013    0
+  SRR28004154__SRR28004154_bin_7     vOTU07  incu   |            28    0.007    0
+  SRR28004154__SRR28004154_bin_8     vOTU12  incu   |            54    0.016    0
+  SRR34748664__SRR34748664_bin_2     vOTU04  envi   |         34507    1.000    1
+
+wrote output/abundance/gvmag_abundance_long.tsv
+wrote output/abundance/gvmag_abundance.csv
+wrote output/abundance/votu_rollup.tsv
+wrote output/abundance/gvmag_abundance_matrix.tsv
+19 vOTUs x 20 samples
+  assembled from a sample : 26 cells
+  detected by mapping     : 7 cells
+  read-mapped samples     : 11 of 20  (the other 9 are 'not assessed', not 'absent')
+
+wrote output/votu_sample_table.csv
+wrote output/votu_sample_matrix.csv

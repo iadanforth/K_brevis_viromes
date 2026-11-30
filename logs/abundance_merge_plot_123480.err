@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/sciclone/home/iadanforth/K_brevis_viromes/scripts/merge_gvmag_abundance.py", line 346, in <module>
+    main()
+  File "/sciclone/home/iadanforth/K_brevis_viromes/scripts/merge_gvmag_abundance.py", line 336, in main
+    (pr, pb, _), (sr, sb, sd) = cells
+ValueError: not enough values to unpack (expected 2, got 1)

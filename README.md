@@ -7343,6 +7343,11 @@ turnover between months.
 
 #### 14h. Why we do not see the incubation vOTUs in the environment, and Booker et al. do (2026-11-21)
 
+> **Superseded 2026-11-30 (Step 26).** The numbers below come from CoverM settings that
+> were not the paper's. Step 26 has the re-run with the published command. The wording
+> "we do not see them" is also misleading: all 12 incubation vOTUs DO recruit reads; they
+> do not clear our 75% breadth bar, which the paper does not apply. See 26d.
+
 > **Superseded in part by Step 17 (2026-11-23).** This section tested CoverM's defaults on
 > 9 samples against the 19 vOTU representatives. Step 14 was then rebuilt to map against
 > each of the 26 individual GVMAGs, as the paper's Methods describe, running both filter
@@ -8075,6 +8080,11 @@ set, and names the difference.
 
 #### 17d. The result: mapping per GVMAG does not change the answer
 
+> **Superseded 2026-11-30 (Step 26).** Every number in this section comes from the two
+> invented filter arms (`paper` = no filter, `strict` = 95% identity), neither of which
+> was the paper's command. Step 26c has the current numbers. The qualitative result - 7
+> environmental detections, 0 incubation - is unchanged.
+
 Job 74013 on astral, 11 array tasks, 3-7 min each, finished cleanly. Summary over the
 11 environmental samples, with the maximum across samples for each genome:
 
@@ -8146,6 +8156,11 @@ design could not really test - and no vOTU does.
 
 
 ### Step 18. The figure that corresponds to the paper's Fig. 4 (2026-11-24)
+
+> **Partly superseded 2026-11-30 (Step 26).** The figure is still built the same way, but
+> (a) the abundances come from the paper's CoverM command now, so the y-axis range quoted
+> below (5x10^-6% to 0.36%) is out of date, and (b) the Sept 2021 and Mar 2022 samples are
+> excluded, so the x-axis ends at Aug 2021 as in the paper. See 26c and 26e.
 
 Written by Claude Code on 2026-11-24, prompt 62 in `PROMPT_LOG.md`. File:
 `scripts/plot_incubation_votu_timeseries.R`. Outputs
@@ -9318,6 +9333,180 @@ cp output/Kbrevis_virome_tree.png output/key_figures/
 Job 123474 (first draft; its legend covered the vOTU10 label) and job 123475 (final)
 each completed in about 11 s. The final image was checked by eye: 17 vOTUs, 11 red and 6
 navy, stars on the six matches, and no label overlaps.
+
+### Step 26. The CoverM settings were not the paper's; re-mapped with the published command (2026-11-30)
+
+Done by Claude Code on 2026-11-30 (prompts 78-82 in `PROMPT_LOG.md`), after the user found
+the exact command in Booker et al. 2026's Supplemental Materials. **This changes the
+headline abundance numbers.** Sections 14h, 17d and 18 above were written from the
+superseded run and are corrected in place.
+
+#### 26a. What was wrong
+
+The Supplemental Materials specify:
+
+> "The relative abundance and coverage of environmental metagenomic reads recruited to each
+> GVMAG was calculated using coverm v0.6.1 using options `--min-read-percent-identity 90
+> --min-read-aligned-percent 75 --min-covered-fraction 0 --minimap2-parameters "-I 500M"`"
+
+Until now step 14 ran **two arms of the agent's own invention**, because the settings had
+not been found in the paper. Neither matched:
+
+| arm | read identity | read aligned | covered fraction | minimap2 |
+|---|---|---|---|---|
+| **the paper** | **90** | 75 | 0 | `-I 500M` |
+| old `paper` arm | none | none | 0 | default |
+| old `strict` arm | 95 | 75 | 0 | default |
+
+The old `paper` arm applied **no identity filter at all**, so any read that aligned was
+counted, including reads from relatives of the GVMAGs. The old `strict` arm was too harsh
+at 95%. The published cutoff sits between them. Both arms are replaced by one faithful arm,
+which keeps the name `paper` so every downstream column and figure keeps its shape.
+
+Two notes on the command:
+- **`-I 500M`** is minimap2's index batch size (how much reference to load per index
+  batch). Our reference is 14 MB, so it changes nothing here; it is passed so the command
+  matches the publication exactly.
+- **The flag is `--minimap2-parameters`.** CoverM 0.7.0's own man page calls it
+  `--minimap2-params`, which the binary rejects. Checked both forms on 2026-11-30.
+- **Version:** the paper used CoverM v0.6.1, this project has v0.7.0 (pinned in
+  `envs/coverm-env.yml`). All four options are spelled the same in both.
+
+#### 26b. The re-run
+
+The old tables were moved aside rather than deleted, both for comparison and because step
+14 skips a sample that already has output:
+
+```bash
+mv ~/scr10/data/kbrevis/abundance/per_gvmag \
+   ~/scr10/data/kbrevis/abundance/per_gvmag_pre20261130_twoarm
+( module purge; module load slurm/kuro; sbatch -p serial scripts/14_gvmag_abundance.slurm )   # array 123479
+```
+
+All 11 tasks COMPLETED, 3-15 min each (kuro `serial`, 8 cores, 24 GB). One CoverM run per
+sample now instead of two, so `#SBATCH --time` was cut from 3 h to 2 h.
+
+#### 26c. The new result
+
+| | old `paper` arm (no filter) | **new, the paper's command** |
+|---|---|---|
+| detections (breadth ≥75%) | 7 | **7** |
+| of those, incubation GVMAGs | 0 | **0** |
+| minimum breadth among the 7 | 0.9998 | **0.9991** |
+| best breadth, any incubation GVMAG | 0.196 | **0.145** |
+| max relative abundance, environmental | — | **0.284%** |
+| max relative abundance, incubation | 0.36% | **0.0365%** |
+| total reads recruited, incubation GVMAGs | — | **10,862** |
+| total reads recruited, environmental GVMAGs | — | **708,868** |
+
+**The conclusion is unchanged**: the 7 environmental GVMAGs (the internal positive
+controls) are recovered at ~100% breadth, and no incubation GVMAG reaches the 75% breadth
+bar. The magnitudes moved by roughly two orders of magnitude, which is the point of the
+correction - the figures now plot the quantity the paper plots, computed the way the paper
+computed it.
+
+The strongest single incubation measurement is still the **vOTU13 artifact** described in
+17c: vOTU13 in SRR34748664, **47 reads**, breadth **0.009**, mean depth **37x**, relative
+abundance **0.0365%**. A few dozen reads piled on <1% of the genome. It is the clearest
+argument for gating on breadth rather than on abundance, and that sample is one of the two
+now excluded from the figure (26e).
+
+#### 26d. "0 incubation detections" does not mean the viruses are absent
+
+The user asked how this squares with Booker et al. recovering these vOTUs in their
+environmental metagenomes. It squares fine, and the wording in 17d was misleading:
+
+- **"Detections" is OUR breadth rule**, not a statement about read recruitment. **All 12
+  incubation vOTUs recruit reads** from the environmental samples (31 to 3,481 reads each,
+  relative abundance 4.9x10^-5% to 0.0365%). That non-zero series is exactly what the
+  paper's Fig. 4 plots and what `incubation_votu_timeseries.png` plots.
+- What none of them do is cover ≥75% of their genome. The paper applies no breadth gate.
+
+**The reads were verified to be the right ones** (prompt 80). Step 14 maps
+`clean/<run>_{1,2}_CLEAN.fastq`, and that chain is SRA download (01) -> fastp trimming (02)
+-> bowtie2 host removal (04). No assembly feeds into it, and nothing restricts the reads to
+giant-virus content - the giant-virus restriction applies only to the mapping *reference*.
+Checked on 2026-11-30:
+
+```bash
+head -2 ~/scr10/data/kbrevis/clean/SRR28004153_1_CLEAN.fastq   # @SRR28004153.1 + a 150 bp read
+ls -lh ~/scr10/data/kbrevis/clean/SRR28004153_1_CLEAN.fastq    # 8.7 GB
+head -8 ~/scr10/data/kbrevis/clean/SRR28004153_CLEAN.log       # 35,125,907 pairs in
+```
+
+| run | pairs reaching step 14 | raw pairs, paper's Supp. Data 1 | removed as host |
+|---|---|---|---|
+| SRR28004153 | 35,125,907 | 42,669,896 | 0.01% |
+| SRR28004148 | 54,928,190 | 56,576,799 | 0.01% |
+
+So the full metagenome is being mapped, and host removal discards essentially nothing.
+
+#### 26e. Sept 2021 and Mar 2022 dropped from the Fig. 4 figures
+
+At the user's request (prompt 81): Booker et al. Fig. 4 shows the Dec 2020 - Aug 2021
+monthly series only. `SRR34748664` (2021-09-29) and `SRR34748663` (2022-03-08) are in the
+BioProject and in the paper's Supplemental Data 1 but not in that figure; the paper does not
+say why. The exclusion is made **once**, as `EXCLUDED_SAMPLES` in
+`scripts/plot_incubation_votu_timeseries.R`, which also writes
+`output/abundance/incubation_votu_abundance.csv` - so `scripts/my_plots.Rmd`, which reads
+that file, inherits it automatically. The cell counts in the notebook come from
+`metadata/SupplementalData14.csv` instead, so the same two dates are dropped again there
+(`DROP_DATES`) to stop the dashed *K. brevis* line running past the last vOTU point.
+
+`cell_counts.png` is **not** filtered: it is the full environmental time series, not part of
+Fig. 4. The full 11-sample data stays in `output/abundance/votu_rollup.tsv` and
+`gvmag_abundance_long.tsv`. Set `EXCLUDED_SAMPLES <- character(0)` to put the samples back.
+
+#### 26f. Two bugs found while doing this, and the `sbatch --wrap` trap
+
+**1. `merge_gvmag_abundance.py` crashed on a single arm.** Its final summary printed two
+fixed columns and unpacked exactly two arms (`(pr, pb, _), (sr, sb, sd) = cells`), so with
+one arm it died with `ValueError: not enough values to unpack`. It had already written all
+four tables, but job 123480 exited non-zero and **everything downstream never ran**. The
+report now builds its columns from `FILTERS`, so it follows the data.
+
+**2. `sbatch --wrap` runs under `/bin/sh`, not bash.** `conda shell.bash hook` emits
+bash-only syntax (a shell function, `export -f`), so under `/bin/sh` it is parsed as
+arguments to `export` and the job dies in about one second with:
+
+```
+/var/spool/slurmd/job84043/slurm_script: line 9: export: `#': not a valid identifier
+/var/spool/slurmd/job84043/slurm_script: line 8: export: `"${PS1+x}"': not a valid identifier
+```
+
+This killed job 84043 (the step 14 tail) and job 84045 (stage 16). **Both bodies are now
+script files with a `#!/bin/bash` shebang**, which also makes them checkable with `bash -n`
+and runnable by hand exactly as the pipeline runs them:
+
+| new script | what it runs | replaces |
+|---|---|---|
+| `scripts/14d_abundance_tables_figures.sh` | merge, vOTU tables, all abundance figures, the `my_plots.Rmd` knit | the inline `abundance_merge_plot` wrap in stage 14 |
+| `scripts/16_figures_tables.sh` | origin + marker tables, tree and pipeline figures, `key_figures/` copies | the inline `figures_tables` wrap in stage 16 |
+
+The `my_plots.Rmd` knit moved from stage 16 to stage 14, because it reads a table stage 14
+writes. Verified by running both for real: job 84044 (14d) COMPLETED in 21 s, job 84046
+(16) COMPLETED in 8 s.
+
+```bash
+( module purge; module load slurm/astral; sbatch -p batch --exclude=as01 -c 2 --mem=8G -t 1:00:00 \
+    -o $PWD/logs/14d_abundance_tables_figures_%j.out -e $PWD/logs/14d_abundance_tables_figures_%j.err \
+    --wrap "bash $PWD/scripts/14d_abundance_tables_figures.sh" )     # job 84044
+bash run_pipeline.sh --only 16                                        # job 84046
+```
+
+#### 26g. Known cosmetic problems in the knitted figures
+
+Both are in the notebook's own styling and neither affects the data:
+
+1. **The title is clipped** on `votu_abundance.png` and `votu_cells.png` ("...through tim").
+   The Linux fonts in `r-plot-env` are wider than the author's Mac fonts, and the title is
+   set at `size = 30`.
+2. **The legend overlaps the data** in the "Unclassified" panel of `votu_abundance.png`.
+   It is placed at `legend.position.inside = c(0.85, 0.05)`, which was clear space on the
+   author's Mac and, with the shorter date range and wider fonts, is not clear here.
+
+Shortening the title or moving that legend outside the panel fixes both; neither was
+changed without the user's say-so, because they are the author's styling choices.
 
 ## Total runtime
 

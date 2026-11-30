@@ -229,27 +229,12 @@ python3 -I scripts/votu_tree_context.py \
         a=$(submit_script "14_abundance" "$dep" scripts/14_abundance_setup.slurm)
         b=$(submit_wrap   "14_abundance" "$a" gvmag_reference "bash scripts/14_gvmag_reference.sh")
         c=$(submit_script "14_abundance" "$b" scripts/14_gvmag_abundance.slurm)
-        d=$(submit_wrap   "14_abundance" "$c" abundance_merge_plot "
-mkdir -p output/abundance
-python3 -I scripts/merge_gvmag_abundance.py \
-  --coverm-dir '$SCRATCH/abundance/per_gvmag' \
-  --manifest '$SCRATCH/abundance/gvmag_reference_manifest.tsv' \
-  --sra-table metadata/SraRunTable.csv \
-  --min-covered-fraction $ABUNDANCE_MIN_BREADTH \
-  --out-dir output/abundance
-python3 -I scripts/votu_sample_table.py \
-  --votus output/votus/gvmags_votus.tsv \
-  --coverm-dir '$SCRATCH/abundance/per_gvmag/strict' \
-  --sra-table metadata/SraRunTable.csv \
-  --incubation '$INCUBATION_SAMPLES' \
-  --min-breadth $ABUNDANCE_MIN_BREADTH \
-  --out-long output/votu_sample_table.csv \
-  --out-matrix output/votu_sample_matrix.csv
-module load $CONDA_MODULE
-eval \"\\\$(conda shell.bash hook)\"
-conda activate r-plot-env
-Rscript scripts/plot_votu_sample_matrix.R output/votu_sample_table.csv output
-Rscript scripts/plot_incubation_votu_timeseries.R output/abundance/votu_rollup.tsv output/abundance paper")
+        # The merge, the vOTU tables, every abundance figure and the my_plots.Rmd knit
+        # now live in one script file. They used to be this long quoted string, whose
+        # `eval "$(conda shell.bash hook)"` line did not survive two levels of shell
+        # quoting - it killed job 84043 on 2026-11-30 (README Step 26).
+        d=$(submit_wrap   "14_abundance" "$c" abundance_tables_figures \
+              "bash scripts/14d_abundance_tables_figures.sh")
         echo "$d" ;;
       15_ani)
         local a b
@@ -258,23 +243,11 @@ Rscript scripts/plot_incubation_votu_timeseries.R output/abundance/votu_rollup.t
         echo "$b" ;;
       16_figures)
         # Added 2026-11-30 (prompt 75). These were run by hand from the README until now.
-        # Also knits the user's scripts/my_plots.Rmd (made portable 2026-11-30, prompt 76),
-        # which writes output/my_plots.html and three PNGs into output/key_figures/.
-        submit_wrap "$s" "$dep" figures_tables "
-python3 -I scripts/votu_origin_table.py
-python3 -I scripts/votu_marker_table.py
-module load $CONDA_MODULE
-eval \"\\\$(conda shell.bash hook)\"
-conda activate aniclustermap-env
-python3 -I scripts/plot_tree_figure.py --dpi 300
-python3 -I scripts/plot_pipeline_figure.py --out-dir output
-conda deactivate
-conda activate r-plot-env
-Rscript scripts/plot_votu_vs_cells.R output/abundance/votu_rollup.tsv output/abundance/karenia_cell_counts.csv output/abundance strict
-mkdir -p output/key_figures
-Rscript -e 'rmarkdown::render(\"scripts/my_plots.Rmd\", output_dir = \"output\")'
-conda deactivate
-cp output/Kbrevis_virome_tree.png output/pipeline_overview.png output/votu_sample_matrix.png output/key_figures/" ;;
+        # The my_plots.Rmd knit and the cells plot moved to stage 14 on 2026-11-30: they
+        # read tables stage 14 writes, so they belong with it (README Step 26).
+        # The body is a script FILE, not an inline string: `sbatch --wrap` runs under
+        # /bin/sh and `conda shell.bash hook` is bash-only, which killed job 84045.
+        submit_wrap "$s" "$dep" figures_tables "bash scripts/16_figures_tables.sh" ;;
     esac
 }
 

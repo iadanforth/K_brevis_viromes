@@ -1,0 +1,6 @@
+[abund] sample SRR28004148 (task 6), 26 GVMAG genomes, 8 threads
+[abund] reads: 14G + 14G
+coverm 0.7.0
+[abund] === SRR28004148 / paper filter: coverm --min-read-percent-identity 90 --min-read-aligned-percent 75 --min-covered-fraction 0 --minimap2-parameters -I 500M ===
+[abund] wrote /sciclone/home/iadanforth/scr10/data/kbrevis/abundance/per_gvmag/paper/SRR28004148_coverm.tsv (28 lines) in 929s
+[abund] done SRR28004148

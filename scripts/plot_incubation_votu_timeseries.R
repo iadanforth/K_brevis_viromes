@@ -85,6 +85,19 @@ INK <- "#1A1A1A"; MUTED <- "#4A4A4A"
 # at the source.
 MISLABELLED <- c("SRR34748664", "SRR34748663")
 
+# Samples left OUT of this figure (added 2026-11-30, prompt 81, at the user's request).
+# Booker et al. 2026 Fig. 4 shows the Dec 2020 - Aug 2021 monthly series only; the two
+# later samples are in the BioProject and in the paper's Supplemental Data 1, but not in
+# that figure. They are excluded here so our figure covers the same months as theirs. The
+# reason the authors left them out is not stated in the paper.
+#   SRR34748664  2021-09-29  0921_metaG
+#   SRR34748663  2022-03-08  0322_metaG
+# This drops them from the FIGURE and from incubation_votu_abundance.csv (which is meant
+# to hold exactly what the figure draws, and which scripts/my_plots.Rmd reads). The full
+# 11-sample data is untouched in output/abundance/votu_rollup.tsv and
+# gvmag_abundance_long.tsv. Set to character(0) to put them back.
+EXCLUDED_SAMPLES <- c("SRR34748664", "SRR34748663")
+
 SUMMARIES <- "output/votus/all_gvmag_summaries.tsv"
 MEMBERSHIP <- "output/votus/gvmags_votus.tsv"
 
@@ -127,7 +140,8 @@ taxonomy_table <- function() {
 }
 
 d <- read_tsv(in_tsv, show_col_types = FALSE) %>%
-  filter(filter_set == filt, votu_source_set == "incubation") %>%
+  filter(filter_set == filt, votu_source_set == "incubation",
+         !sample %in% EXCLUDED_SAMPLES) %>%
   mutate(collection_date = as.Date(collection_date),
          detected = as.logical(detected),
          abundance_pct = relative_abundance_pct_sum,

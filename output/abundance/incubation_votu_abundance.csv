@@ -1,133 +1,109 @@
 votu,order,family,sample,collection_date,survey,sra_isolation_source,abundance_pct,reads,breadth,n_gvmags_in_votu,detected
-vOTU02,Imitervirales,unclassified,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,2.66e-4,606,0.00156427,2,FALSE
-vOTU02,Imitervirales,unclassified,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,9.93473e-5,613,0.00510755,2,FALSE
-vOTU02,Imitervirales,unclassified,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,3.22072e-5,245,0.00142832,2,FALSE
-vOTU02,Imitervirales,unclassified,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,4.50188e-4,865,0.00137797,2,FALSE
-vOTU02,Imitervirales,unclassified,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,9.28036e-4,755,0.00300861,2,FALSE
-vOTU02,Imitervirales,unclassified,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,5.73032e-4,1867,0.0068511,2,FALSE
-vOTU02,Imitervirales,unclassified,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,5.05399e-4,756,0.0039403,2,FALSE
-vOTU02,Imitervirales,unclassified,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,4.86141e-4,597,0.00280076,2,FALSE
-vOTU02,Imitervirales,unclassified,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,6.84612e-4,1209,0.0069251,2,FALSE
-vOTU02,Imitervirales,unclassified,SRR34748664,2021-09-29,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.003301,8518,0.00632371,2,FALSE
-vOTU02,Imitervirales,unclassified,SRR34748663,2022-03-08,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",5.49278e-4,458,0.00223751,2,FALSE
-vOTU03,Imitervirales,IM_01,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,5.6918e-4,691,0.00314244,2,FALSE
-vOTU03,Imitervirales,IM_01,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,2.83275e-4,827,0.0066379,2,FALSE
-vOTU03,Imitervirales,IM_01,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,1.17744e-4,375,0.00276186,2,FALSE
-vOTU03,Imitervirales,IM_01,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,4.56165e-4,547,0.00224526,2,FALSE
-vOTU03,Imitervirales,IM_01,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,0.00332569,1424,0.0042408,2,FALSE
-vOTU03,Imitervirales,IM_01,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,0.00112152,1574,0.0221533,2,FALSE
-vOTU03,Imitervirales,IM_01,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,0.00245549,1271,0.0355705,2,FALSE
-vOTU03,Imitervirales,IM_01,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,0.00216764,980,0.0193557,2,FALSE
-vOTU03,Imitervirales,IM_01,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,0.00213998,2529,0.0292117,2,FALSE
-vOTU03,Imitervirales,IM_01,SRR34748664,2021-09-29,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.00111394,1683,0.00693576,2,FALSE
-vOTU03,Imitervirales,IM_01,SRR34748663,2022-03-08,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.00244545,1002,0.00392863,2,FALSE
-vOTU06,Imitervirales,IM_01,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,3.02561e-5,93,0.00155308,1,FALSE
-vOTU06,Imitervirales,IM_01,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,5.33791e-5,137,0.00310379,1,FALSE
-vOTU06,Imitervirales,IM_01,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,3.35345e-5,75,0.00294019,1,FALSE
-vOTU06,Imitervirales,IM_01,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,8.07466e-5,90,0.00136339,1,FALSE
-vOTU06,Imitervirales,IM_01,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,3.58066e-4,198,0.00220988,1,FALSE
-vOTU06,Imitervirales,IM_01,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,6.36556e-4,507,0.0578221,1,FALSE
-vOTU06,Imitervirales,IM_01,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,0.00523646,1727,0.171045,1,FALSE
-vOTU06,Imitervirales,IM_01,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,0.00352894,918,0.101012,1,FALSE
-vOTU06,Imitervirales,IM_01,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,0.00477388,2775,0.195933,1,FALSE
-vOTU06,Imitervirales,IM_01,SRR34748664,2021-09-29,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",3.70511e-4,583,0.00487976,1,FALSE
-vOTU06,Imitervirales,IM_01,SRR34748663,2022-03-08,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.00595335,1273,0.140384,1,FALSE
-vOTU07,Imitervirales,IM_01,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,0.00124191,1802,0.0017174,1,FALSE
-vOTU07,Imitervirales,IM_01,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,2.17823e-4,734,0.00206653,1,FALSE
-vOTU07,Imitervirales,IM_01,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,1.90952e-4,557,0.00170327,1,FALSE
-vOTU07,Imitervirales,IM_01,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,3.31293e-4,385,0.00143285,1,FALSE
-vOTU07,Imitervirales,IM_01,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,0.00409413,1357,0.00171538,1,FALSE
-vOTU07,Imitervirales,IM_01,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,1.59061e-4,265,0.00233292,1,FALSE
-vOTU07,Imitervirales,IM_01,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,9.30857e-4,536,0.00636709,1,FALSE
-vOTU07,Imitervirales,IM_01,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,0.00170235,540,0.00311594,1,FALSE
-vOTU07,Imitervirales,IM_01,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,2.75288e-4,429,0.00316235,1,FALSE
-vOTU07,Imitervirales,IM_01,SRR34748664,2021-09-29,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.00118656,2100,0.00859305,1,FALSE
-vOTU07,Imitervirales,IM_01,SRR34748663,2022-03-08,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.00149164,637,0.00192728,1,FALSE
-vOTU08,Imitervirales,IM_16,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,1.98357e-4,470,0.00222921,3,FALSE
-vOTU08,Imitervirales,IM_16,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,2.24124e-4,1007,0.00952081,3,FALSE
-vOTU08,Imitervirales,IM_16,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,5.51628e-5,365,0.00178109,3,FALSE
-vOTU08,Imitervirales,IM_16,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,2.1596e-4,678,0.00277961,3,FALSE
-vOTU08,Imitervirales,IM_16,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,7.39528e-4,831,0.00336086,3,FALSE
-vOTU08,Imitervirales,IM_16,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,0.00103478,2295,0.0160271,3,FALSE
-vOTU08,Imitervirales,IM_16,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,6.28384e-4,785,0.00688284,3,FALSE
-vOTU08,Imitervirales,IM_16,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,7.00102e-4,615,0.0047604,3,FALSE
-vOTU08,Imitervirales,IM_16,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,0.00108264,1708,0.013346,3,FALSE
-vOTU08,Imitervirales,IM_16,SRR34748664,2021-09-29,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.00132173,3554,0.0127639,3,FALSE
-vOTU08,Imitervirales,IM_16,SRR34748663,2022-03-08,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.00100613,860,0.00427332,3,FALSE
-vOTU09,Imitervirales,unclassified,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,0.00100252,519,0.00179103,1,FALSE
-vOTU09,Imitervirales,unclassified,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,9.41807e-5,249,0.00660494,1,FALSE
-vOTU09,Imitervirales,unclassified,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,5.49199e-5,104,0.00251076,1,FALSE
-vOTU09,Imitervirales,unclassified,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,0.00203191,706,0.00270177,1,FALSE
-vOTU09,Imitervirales,unclassified,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,8.46026e-4,215,0.00286232,1,FALSE
-vOTU09,Imitervirales,unclassified,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,8.31195e-4,634,0.0691719,1,FALSE
-vOTU09,Imitervirales,unclassified,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,0.00273192,779,0.108046,1,FALSE
-vOTU09,Imitervirales,unclassified,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,0.00171365,392,0.0554333,1,FALSE
-vOTU09,Imitervirales,unclassified,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,0.00162201,796,0.11036,1,FALSE
-vOTU09,Imitervirales,unclassified,SRR34748664,2021-09-29,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.0155364,8494,0.0185414,1,FALSE
-vOTU09,Imitervirales,unclassified,SRR34748663,2022-03-08,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",4.51511e-4,171,0.00446235,1,FALSE
-vOTU11,Imitervirales,IM_14,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,1.92172e-4,467,0.00128431,1,FALSE
-vOTU11,Imitervirales,IM_14,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,9.33788e-5,461,0.00162362,1,FALSE
-vOTU11,Imitervirales,IM_14,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,5.74103e-5,377,0.00156111,1,FALSE
-vOTU11,Imitervirales,IM_14,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,3.02903e-4,505,0.00129473,1,FALSE
-vOTU11,Imitervirales,IM_14,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,5.99523e-4,533,0.00216681,1,FALSE
-vOTU11,Imitervirales,IM_14,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,1.87405e-4,449,0.00284542,1,FALSE
-vOTU11,Imitervirales,IM_14,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,3.62861e-4,384,0.00211175,1,FALSE
-vOTU11,Imitervirales,IM_14,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,4.00278e-4,324,0.00216383,1,FALSE
-vOTU11,Imitervirales,IM_14,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,6.86905e-4,1072,0.00180964,1,FALSE
-vOTU11,Imitervirales,IM_14,SRR34748664,2021-09-29,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",7.52425e-4,1919,0.00451071,1,FALSE
-vOTU11,Imitervirales,IM_14,SRR34748663,2022-03-08,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",9.31833e-4,649,0.00214746,1,FALSE
-vOTU12,Imitervirales,unclassified,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,7.54717e-4,1086,0.00200935,2,FALSE
-vOTU12,Imitervirales,unclassified,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,1.62927e-4,525,0.00228439,2,FALSE
-vOTU12,Imitervirales,unclassified,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,1.37005e-4,490,0.00128099,2,FALSE
-vOTU12,Imitervirales,unclassified,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,1.87483e-4,243,0.00134456,2,FALSE
-vOTU12,Imitervirales,unclassified,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,0.00141749,736,0.00201683,2,FALSE
-vOTU12,Imitervirales,unclassified,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,3.91892e-4,549,0.00339475,2,FALSE
-vOTU12,Imitervirales,unclassified,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,6.24377e-4,389,0.00337183,2,FALSE
-vOTU12,Imitervirales,unclassified,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,7.93234e-4,376,0.00281134,2,FALSE
-vOTU12,Imitervirales,unclassified,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,2.94486e-4,385,0.00253487,2,FALSE
-vOTU12,Imitervirales,unclassified,SRR34748664,2021-09-29,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",7.49198e-4,985,0.0185553,2,FALSE
-vOTU12,Imitervirales,unclassified,SRR34748663,2022-03-08,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.00104342,422,0.00212742,2,FALSE
-vOTU13,Imitervirales,IM_01,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,0.0218042,11545,0.00288341,1,FALSE
-vOTU13,Imitervirales,IM_01,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,7.32172e-4,1176,0.00606098,1,FALSE
-vOTU13,Imitervirales,IM_01,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,9.57969e-4,1278,0.00276057,1,FALSE
-vOTU13,Imitervirales,IM_01,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,0.0467238,25852,0.00241793,1,FALSE
-vOTU13,Imitervirales,IM_01,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,0.0152792,3318,0.00268623,1,FALSE
-vOTU13,Imitervirales,IM_01,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,0.003383,1891,0.0605807,1,FALSE
-vOTU13,Imitervirales,IM_01,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,0.00695025,1818,0.0991576,1,FALSE
-vOTU13,Imitervirales,IM_01,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,0.00422024,902,0.0567502,1,FALSE
-vOTU13,Imitervirales,IM_01,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,0.0106804,5126,0.103127,1,FALSE
-vOTU13,Imitervirales,IM_01,SRR34748664,2021-09-29,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.357889,264155,0.0117114,1,FALSE
-vOTU13,Imitervirales,IM_01,SRR34748663,2022-03-08,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.00274171,652,0.00711801,1,FALSE
-vOTU17,Imitervirales,unclassified,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,7.82429e-5,92,2.90123e-4,2,FALSE
-vOTU17,Imitervirales,unclassified,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,3.10801e-5,95,3.62653e-4,2,FALSE
-vOTU17,Imitervirales,unclassified,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,1.94754e-5,64,5.25222e-4,2,FALSE
-vOTU17,Imitervirales,unclassified,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,7.34161e-5,90,3.00127e-4,2,FALSE
-vOTU17,Imitervirales,unclassified,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,8.05561e-4,361,4.57693e-4,2,FALSE
-vOTU17,Imitervirales,unclassified,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,3.20052e-4,323,0.00150564,2,FALSE
-vOTU17,Imitervirales,unclassified,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,9.91657e-4,376,0.014261,2,FALSE
-vOTU17,Imitervirales,unclassified,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,8.36313e-4,295,0.00854861,2,FALSE
-vOTU17,Imitervirales,unclassified,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,1.52471e-4,173,0.00234997,2,FALSE
-vOTU17,Imitervirales,unclassified,SRR34748664,2021-09-29,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",5.15365e-4,878,0.00278868,2,FALSE
-vOTU17,Imitervirales,unclassified,SRR34748663,2022-03-08,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.00112223,387,0.00107295,2,FALSE
-vOTU18,Imitervirales,IM_16,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,4.88209e-6,10,2.34875e-4,2,FALSE
-vOTU18,Imitervirales,IM_16,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,5.79765e-5,213,0.00405942,2,FALSE
-vOTU18,Imitervirales,IM_16,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,6.00778e-6,31,5.95303e-4,2,FALSE
-vOTU18,Imitervirales,IM_16,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,3.7865e-5,92,7.92702e-4,2,FALSE
-vOTU18,Imitervirales,IM_16,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,1.43664e-4,105,0.00317276,2,FALSE
-vOTU18,Imitervirales,IM_16,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,0.0014609,1701,0.0706509,2,FALSE
-vOTU18,Imitervirales,IM_16,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,4.0698e-4,281,0.0102194,2,FALSE
-vOTU18,Imitervirales,IM_16,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,2.60248e-4,184,0.00461153,2,FALSE
-vOTU18,Imitervirales,IM_16,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,5.60383e-4,903,0.00486386,2,FALSE
-vOTU18,Imitervirales,IM_16,SRR34748664,2021-09-29,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",9.20804e-4,2096,0.0185888,2,FALSE
-vOTU18,Imitervirales,IM_16,SRR34748663,2022-03-08,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",6.70096e-4,211,0.012554,2,FALSE
-vOTU19,Pandoravirales,PV_05,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,8.57879e-4,399,0.0108347,1,FALSE
-vOTU19,Pandoravirales,PV_05,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,1.86216e-4,213,0.011964,1,FALSE
-vOTU19,Pandoravirales,PV_05,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,1.61589e-4,180,0.0174438,1,FALSE
-vOTU19,Pandoravirales,PV_05,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,0.00286773,2635,0.0162266,1,FALSE
-vOTU19,Pandoravirales,PV_05,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,8.54111e-4,236,0.00861315,1,FALSE
-vOTU19,Pandoravirales,PV_05,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,0.0012093,737,0.035281,1,FALSE
-vOTU19,Pandoravirales,PV_05,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,0.00281808,860,0.0272881,1,FALSE
-vOTU19,Pandoravirales,PV_05,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,0.002925,741,0.0177585,1,FALSE
-vOTU19,Pandoravirales,PV_05,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,0.00667079,2913,0.128901,1,FALSE
-vOTU19,Pandoravirales,PV_05,SRR34748664,2021-09-29,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.00324375,1991,0.0585981,1,FALSE
-vOTU19,Pandoravirales,PV_05,SRR34748663,2022-03-08,Gulf of Mexico,"coastal Florida (SRA label, incorrect)",0.00274941,615,0.0114919,1,FALSE
+vOTU02,Imitervirales,unclassified,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,2.98984e-6,1,5.70657e-4,2,FALSE
+vOTU02,Imitervirales,unclassified,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,2.10411e-5,33,0.00156911,2,FALSE
+vOTU02,Imitervirales,unclassified,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,6.87847e-6,4,7.01573e-4,2,FALSE
+vOTU02,Imitervirales,unclassified,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,2.25142e-5,3,6.99895e-4,2,FALSE
+vOTU02,Imitervirales,unclassified,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,5.63263e-5,5,8.355e-4,2,FALSE
+vOTU02,Imitervirales,unclassified,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,1.08566e-4,69,0.00162291,2,FALSE
+vOTU02,Imitervirales,unclassified,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,6.8338e-5,5,0.0011195,2,FALSE
+vOTU02,Imitervirales,unclassified,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,7.29474e-5,9,7.62954e-4,2,FALSE
+vOTU02,Imitervirales,unclassified,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,1.09564e-4,128,0.00404663,2,FALSE
+vOTU03,Imitervirales,IM_01,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,9.07005e-6,2,7.12195e-4,2,FALSE
+vOTU03,Imitervirales,IM_01,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,7.42953e-5,12,0.0019022,2,FALSE
+vOTU03,Imitervirales,IM_01,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,3.28783e-5,3,6.5606e-4,2,FALSE
+vOTU03,Imitervirales,IM_01,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,2.57026e-5,0,7.7694e-4,2,FALSE
+vOTU03,Imitervirales,IM_01,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,4.35092e-4,0,0.00101048,2,FALSE
+vOTU03,Imitervirales,IM_01,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,3.26902e-4,79,0.0132155,2,FALSE
+vOTU03,Imitervirales,IM_01,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,9.31751e-4,293,0.0288346,2,FALSE
+vOTU03,Imitervirales,IM_01,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,6.69249e-4,106,0.0145973,2,FALSE
+vOTU03,Imitervirales,IM_01,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,3.24482e-4,143,0.0234862,2,FALSE
+vOTU06,Imitervirales,IM_01,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,4.42408e-7,1,6.97109e-4,1,FALSE
+vOTU06,Imitervirales,IM_01,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,1.31602e-5,6,0.00111443,1,FALSE
+vOTU06,Imitervirales,IM_01,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,1.00442e-5,14,0.0016337,1,FALSE
+vOTU06,Imitervirales,IM_01,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,4.40626e-6,2,8.93911e-4,1,FALSE
+vOTU06,Imitervirales,IM_01,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,3.44063e-5,3,0.00128989,1,FALSE
+vOTU06,Imitervirales,IM_01,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,4.42981e-4,262,0.0512897,1,FALSE
+vOTU06,Imitervirales,IM_01,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,0.00278719,1038,0.138976,1,FALSE
+vOTU06,Imitervirales,IM_01,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,0.00187366,500,0.0778841,1,FALSE
+vOTU06,Imitervirales,IM_01,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,0.00104928,883,0.144885,1,FALSE
+vOTU07,Imitervirales,IM_01,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,1.61951e-5,0,0.00100703,1,FALSE
+vOTU07,Imitervirales,IM_01,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,5.61012e-5,3,0.00153577,1,FALSE
+vOTU07,Imitervirales,IM_01,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,7.60362e-5,1,6.59917e-4,1,FALSE
+vOTU07,Imitervirales,IM_01,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,2.70208e-5,0,8.09256e-4,1,FALSE
+vOTU07,Imitervirales,IM_01,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,8.94696e-4,0,9.4245e-4,1,FALSE
+vOTU07,Imitervirales,IM_01,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,3.93402e-5,1,7.50731e-4,1,FALSE
+vOTU07,Imitervirales,IM_01,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,3.13425e-4,28,0.00473041,1,FALSE
+vOTU07,Imitervirales,IM_01,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,8.00659e-4,8,0.00208873,1,FALSE
+vOTU07,Imitervirales,IM_01,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,1.96487e-5,8,0.00224412,1,FALSE
+vOTU08,Imitervirales,IM_16,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,1.63367e-6,19,0.00161437,3,FALSE
+vOTU08,Imitervirales,IM_16,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,6.60299e-5,154,0.00448439,3,FALSE
+vOTU08,Imitervirales,IM_16,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,4.14079e-6,1,3.25173e-4,3,FALSE
+vOTU08,Imitervirales,IM_16,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,2.86913e-6,10,8.7534e-4,3,FALSE
+vOTU08,Imitervirales,IM_16,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,1.51172e-5,2,6.26711e-4,3,FALSE
+vOTU08,Imitervirales,IM_16,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,2.94323e-4,281,0.00688612,3,FALSE
+vOTU08,Imitervirales,IM_16,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,9.32319e-5,46,0.00255376,3,FALSE
+vOTU08,Imitervirales,IM_16,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,1.26133e-4,46,0.00152569,3,FALSE
+vOTU08,Imitervirales,IM_16,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,1.46741e-4,320,0.00397106,3,FALSE
+vOTU09,Imitervirales,unclassified,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,3.18112e-5,1,9.77176e-4,1,FALSE
+vOTU09,Imitervirales,unclassified,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,2.18286e-5,0,6.92051e-4,1,FALSE
+vOTU09,Imitervirales,unclassified,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,2.64103e-5,1,6.09005e-4,1,FALSE
+vOTU09,Imitervirales,unclassified,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,2.523e-4,0,6.22846e-4,1,FALSE
+vOTU09,Imitervirales,unclassified,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,1.7141e-4,1,0.00122078,1,FALSE
+vOTU09,Imitervirales,unclassified,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,5.13199e-4,216,0.0536257,1,FALSE
+vOTU09,Imitervirales,unclassified,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,0.00163874,502,0.0985675,1,FALSE
+vOTU09,Imitervirales,unclassified,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,0.00105298,228,0.0490194,1,FALSE
+vOTU09,Imitervirales,unclassified,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,4.76563e-4,434,0.102842,1,FALSE
+vOTU11,Imitervirales,IM_14,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,1.29249e-6,0,5.00033e-4,1,FALSE
+vOTU11,Imitervirales,IM_14,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,1.92571e-5,0,7.18797e-4,1,FALSE
+vOTU11,Imitervirales,IM_14,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,5.49006e-6,0,4.37529e-4,1,FALSE
+vOTU11,Imitervirales,IM_14,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,1.92905e-5,0,5.8486e-4,1,FALSE
+vOTU11,Imitervirales,IM_14,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,4.74625e-5,0,0.0010462,1,FALSE
+vOTU11,Imitervirales,IM_14,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,3.9286e-5,3,0.00139741,1,FALSE
+vOTU11,Imitervirales,IM_14,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,6.58939e-5,3,0.00115037,1,FALSE
+vOTU11,Imitervirales,IM_14,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,7.82478e-5,8,0.00120544,1,FALSE
+vOTU11,Imitervirales,IM_14,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,6.63803e-5,1,0.00125455,1,FALSE
+vOTU12,Imitervirales,unclassified,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,1.77358e-6,2,0.00109508,2,FALSE
+vOTU12,Imitervirales,unclassified,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,1.31275e-5,0,6.59595e-4,2,FALSE
+vOTU12,Imitervirales,unclassified,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,4.73422e-6,0,2.27003e-4,2,FALSE
+vOTU12,Imitervirales,unclassified,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,4.6332e-6,0,9.08011e-4,2,FALSE
+vOTU12,Imitervirales,unclassified,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,7.04522e-5,2,0.00105433,2,FALSE
+vOTU12,Imitervirales,unclassified,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,5.91473e-5,5,0.00133447,2,FALSE
+vOTU12,Imitervirales,unclassified,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,7.77142e-5,7,0.00153566,2,FALSE
+vOTU12,Imitervirales,unclassified,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,8.97009e-5,0,6.44315e-4,2,FALSE
+vOTU12,Imitervirales,unclassified,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,1.44758e-5,7,0.00136202,2,FALSE
+vOTU13,Imitervirales,IM_01,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,4.89728e-4,2,0.00143201,1,FALSE
+vOTU13,Imitervirales,IM_01,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,2.44755e-4,5,0.00211084,1,FALSE
+vOTU13,Imitervirales,IM_01,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,4.40256e-4,2,7.40247e-4,1,FALSE
+vOTU13,Imitervirales,IM_01,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,0.00371779,4,0.00149666,1,FALSE
+vOTU13,Imitervirales,IM_01,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,0.00255344,5,0.00151282,1,FALSE
+vOTU13,Imitervirales,IM_01,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,0.00180418,169,0.048323,1,FALSE
+vOTU13,Imitervirales,IM_01,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,0.00301776,388,0.088723,1,FALSE
+vOTU13,Imitervirales,IM_01,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,0.00191423,197,0.0523087,1,FALSE
+vOTU13,Imitervirales,IM_01,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,0.00205173,375,0.0975349,1,FALSE
+vOTU17,Imitervirales,unclassified,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,1.12581e-6,0,1.15049e-4,2,FALSE
+vOTU17,Imitervirales,unclassified,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,5.70953e-6,0,1.15049e-4,2,FALSE
+vOTU17,Imitervirales,unclassified,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,3.25302e-6,0,1.15049e-4,2,FALSE
+vOTU17,Imitervirales,unclassified,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,4.0565e-6,0,1.15049e-4,2,FALSE
+vOTU17,Imitervirales,unclassified,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,9.64758e-5,0,1.20051e-4,2,FALSE
+vOTU17,Imitervirales,unclassified,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,1.30412e-4,3,8.65366e-4,2,FALSE
+vOTU17,Imitervirales,unclassified,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,4.59817e-4,107,0.0131381,2,FALSE
+vOTU17,Imitervirales,unclassified,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,3.45167e-4,56,0.0073306,2,FALSE
+vOTU17,Imitervirales,unclassified,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,1.37277e-5,8,0.00139309,2,FALSE
+vOTU18,Imitervirales,IM_16,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,0,0,0,2,FALSE
+vOTU18,Imitervirales,IM_16,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,1.05173e-5,18,0.00180451,2,FALSE
+vOTU18,Imitervirales,IM_16,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,1.46549e-7,0,5.78767e-5,2,FALSE
+vOTU18,Imitervirales,IM_16,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,1.48639e-7,0,8.68151e-5,2,FALSE
+vOTU18,Imitervirales,IM_16,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,1.23909e-5,10,0.00128362,2,FALSE
+vOTU18,Imitervirales,IM_16,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,6.47353e-4,462,0.0419427,2,FALSE
+vOTU18,Imitervirales,IM_16,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,1.02716e-4,46,0.0051965,2,FALSE
+vOTU18,Imitervirales,IM_16,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,2.24768e-5,6,0.00134563,2,FALSE
+vOTU18,Imitervirales,IM_16,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,2.88645e-5,9,0.00130943,2,FALSE
+vOTU19,Pandoravirales,PV_05,SRR28004153,2020-12-01,Gulf of Mexico,Gulf of Mexico,9.65082e-6,63,0.00504015,1,FALSE
+vOTU19,Pandoravirales,PV_05,SRR28004152,2021-01-01,Gulf of Mexico,Gulf of Mexico,3.25771e-5,27,0.00367945,1,FALSE
+vOTU19,Pandoravirales,PV_05,SRR28004151,2021-02-01,Gulf of Mexico,Gulf of Mexico,5.1463e-5,38,0.0089325,1,FALSE
+vOTU19,Pandoravirales,PV_05,SRR28004150,2021-03-01,Gulf of Mexico,Gulf of Mexico,1.39137e-5,27,0.00421632,1,FALSE
+vOTU19,Pandoravirales,PV_05,SRR28004149,2021-04-01,Gulf of Mexico,Gulf of Mexico,2.70794e-5,10,0.00134682,1,FALSE
+vOTU19,Pandoravirales,PV_05,SRR28004148,2021-05-01,Gulf of Mexico,Gulf of Mexico,1.86096e-4,60,0.0155185,1,FALSE
+vOTU19,Pandoravirales,PV_05,SRR28004147,2021-06-01,Gulf of Mexico,Gulf of Mexico,2.40197e-4,51,0.0116169,1,FALSE
+vOTU19,Pandoravirales,PV_05,SRR28004146,2021-07-01,Gulf of Mexico,Gulf of Mexico,1.12891e-4,18,0.00382755,1,FALSE
+vOTU19,Pandoravirales,PV_05,SRR28004145,2021-08-01,Gulf of Mexico,Gulf of Mexico,7.07389e-4,519,0.0887511,1,FALSE
