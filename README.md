@@ -9463,8 +9463,17 @@ that file, inherits it automatically. The cell counts in the notebook come from
 `metadata/SupplementalData14.csv` instead, so the same two dates are dropped again there
 (`DROP_DATES`) to stop the dashed *K. brevis* line running past the last vOTU point.
 
-`cell_counts.png` is **not** filtered: it is the full environmental time series, not part of
-Fig. 4. The full 11-sample data stays in `output/abundance/votu_rollup.tsv` and
+**Reconciled with the user's own edit (same day).** The user independently added the same
+exclusion to `scripts/my_plots.Rmd` and pushed it while this was being done; the two were
+merged rather than one overwriting the other. Their version filters `cell_ct` where it is
+built, which also drops those months from **`cell_counts.png`** - so that figure now ends at
+Aug 2021 too, which is the opposite of what the agent had done (it had filtered only the
+overlay). The user's choice was kept and the agent's now-redundant filter removed. One
+correction was made to their filter: it tested `collection_date != "2021-09-01"`, but that
+sample is collected `2021-09-29`, so it matched nothing. It made no difference, because the
+CSV already excludes both samples upstream, but the filter now also works on its own.
+
+The full 11-sample data stays in `output/abundance/votu_rollup.tsv` and
 `gvmag_abundance_long.tsv`. Set `EXCLUDED_SAMPLES <- character(0)` to put the samples back.
 
 #### 26f. Two bugs found while doing this, and the `sbatch --wrap` trap

@@ -1,0 +1,87 @@
+[14d] merging CoverM tables
+286 rows = 26 GVMAGs x 11 samples x 1 filters
+presence rule: covered_fraction >= 75%
+
+[paper] 7 detections, 0 of them incubation GVMAGs
+
+per-GVMAG summary (max over the 11 environmental samples):
+  genome                             vOTU    set    |   paper reads  breadth  det
+  SRR28004137__SRR28004137_bin_10    vOTU17  incu   |            27    0.008    0
+  SRR28004137__SRR28004137_bin_11    vOTU13  incu   |           388    0.098    0
+  SRR28004137__SRR28004137_bin_2     vOTU08  incu   |           134    0.007    0
+  SRR28004137__SRR28004137_bin_21    vOTU02  incu   |           130    0.004    0
+  SRR28004137__SRR28004137_bin_32    vOTU12  incu   |            64    0.017    0
+  SRR28004137__SRR28004137_bin_6     vOTU03  incu   |           254    0.029    0
+  SRR28004138__SRR28004138_bin_37    vOTU11  incu   |            16    0.003    0
+  SRR28004138__SRR28004138_bin_51    vOTU18  incu   |           242    0.042    0
+  SRR28004139__SRR28004139_bin_22    vOTU08  incu   |           140    0.004    0
+  SRR28004139__SRR28004139_bin_36    vOTU18  incu   |           220    0.041    0
+  SRR28004139__SRR28004139_bin_7     vOTU19  incu   |           519    0.089    0
+  SRR28004144__SRR28004144_bin_70    vOTU06  incu   |          1038    0.145    0
+  SRR28004148__SRR28004148_bin_1     vOTU01  envi   |        179658    0.999    1
+  SRR28004148__SRR28004148_bin_29    vOTU16  envi   |        131263    1.000    1
+  SRR28004148__SRR28004148_bin_93    vOTU10  envi   |         54605    1.000    1
+  SRR28004151__SRR28004151_bin_1     vOTU14  envi   |         35076    1.000    1
+  SRR28004151__SRR28004151_bin_29    vOTU05  envi   |        195139    1.000    1
+  SRR28004152__SRR28004152_bin_36    vOTU15  envi   |         42410    1.000    1
+  SRR28004154__SRR28004154_bin_22    vOTU02  incu   |            32    0.004    0
+  SRR28004154__SRR28004154_bin_23    vOTU08  incu   |           136    0.006    0
+  SRR28004154__SRR28004154_bin_24    vOTU09  incu   |           502    0.103    0
+  SRR28004154__SRR28004154_bin_25    vOTU03  incu   |            39    0.007    0
+  SRR28004154__SRR28004154_bin_6     vOTU17  incu   |            80    0.013    0
+  SRR28004154__SRR28004154_bin_7     vOTU07  incu   |            28    0.007    0
+  SRR28004154__SRR28004154_bin_8     vOTU12  incu   |            54    0.016    0
+  SRR34748664__SRR34748664_bin_2     vOTU04  envi   |         34507    1.000    1
+
+wrote output/abundance/gvmag_abundance_long.tsv
+wrote output/abundance/gvmag_abundance.csv
+wrote output/abundance/votu_rollup.tsv
+wrote output/abundance/gvmag_abundance_matrix.tsv
+[14d] building the vOTU x sample table
+19 vOTUs x 20 samples
+  assembled from a sample : 26 cells
+  detected by mapping     : 7 cells
+  read-mapped samples     : 11 of 20  (the other 9 are 'not assessed', not 'absent')
+
+wrote output/votu_sample_table.csv
+wrote output/votu_sample_matrix.csv
+[14d] vOTU x sample matrix figure
+cells by status:
+         status_label   n
+         not assessed 152
+ mapped, not detected 202
+             DETECTED   0
+            ASSEMBLED  19
+   ASSEMBLED+DETECTED   7
+
+wrote figures to output 
+[14d] incubation vOTU time series (the Fig. 4 equivalent)
+wrote output/abundance/incubation_votu_abundance.csv
+wrote output/abundance/incubation_votu_timeseries.{pdf,png}
+12 incubation vOTUs x 9 environmental samples, filter = paper
+abundance range: 0% to 0.00372%
+
+vOTUs per order (the column to facet on):
+           order n_votus
+1  Imitervirales      11
+2 Pandoravirales       1
+[14d] vOTU abundance vs K. brevis cell counts
+
+------------------------------------------------------------------------
+STOPPING: karenia_cell_counts.csv has 0 cell counts filled in; a linear model needs at least 3.
+This is a data gap, not a code problem. The counts are not in the paper's text.
+Fill the karenia_cells_per_L column from a real source (Supplemental Data 14, or
+the FWC/FWRI HAB Monitoring Database), note it in `source`, and re-run.
+------------------------------------------------------------------------
+
+[14d] knitting scripts/my_plots.Rmd
+1/8                  
+2/8 [setup]          
+3/8                  
+4/8 [unnamed-chunk-1]
+5/8                  
+6/8 [unnamed-chunk-2]
+7/8                  
+8/8 [unnamed-chunk-3]
+/sciclone/home/iadanforth/.conda/envs/r-plot-env/bin/pandoc +RTS -K512m -RTS my_plots.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output /sciclone/home/iadanforth/K_brevis_viromes/output/my_plots.html --lua-filter /sciclone/home/iadanforth/.conda/envs/r-plot-env/lib/R/library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /sciclone/home/iadanforth/.conda/envs/r-plot-env/lib/R/library/rmarkdown/rmarkdown/lua/latex-div.lua --lua-filter /sciclone/home/iadanforth/.conda/envs/r-plot-env/lib/R/library/rmarkdown/rmarkdown/lua/table-classes.lua --embed-resources --standalone --variable bs3=TRUE --section-divs --template /sciclone/home/iadanforth/.conda/envs/r-plot-env/lib/R/library/rmarkdown/rmd/h/default.html --syntax-highlighting none --variable highlightjs=1 --variable theme=bootstrap --mathjax --variable 'mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML' --include-in-header /tmp/RtmpBUkFxH/rmarkdown-str187b454db2c6d9.html 
+[14d] done
