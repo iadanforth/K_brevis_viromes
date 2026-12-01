@@ -267,6 +267,10 @@ votu_cells_IM16 <- votu_cells %>%
   filter(family == "Imitervirales family 16")
 votu_cells_IM14 <- votu_cells %>%
   filter(family == "Imitervirales family 14")
+votu_cells_IM01 <- votu_cells %>%
+  filter(family == "Imitervirales family 01")
+votu_cells_unclassified <- votu_cells %>%
+  filter(family == "Unclassified")
 
 lm_IM16 <- lm(k_brevis ~ abundance_pct, data = votu_cells_IM16)
 summary(lm_IM16)
@@ -274,11 +278,11 @@ summary(lm_IM16)
 lm_IM14 <- lm(k_brevis ~ abundance_pct, data = votu_cells_IM14)
 summary(lm_IM14)
 
-# Pandoravirales: not run. vOTU19 was the only Pandoravirales vOTU and is removed above,
-# so votu_cells_PV05 is never created and this model has no data.
-# lm_PV05 <- lm(k_brevis ~ abundance_pct, data = votu_cells_PV05)
-# summary(lm_PV05)
+lm_IM01 <- lm(k_brevis ~ abundance_pct, data = votu_cells_IM01)
+summary(lm_IM01)
 
-lm3_full <- lm(k_brevis ~ abundance_pct*family*collection_date, data = votu_cells)
-summary(lm3_full)
+lm_uc <- lm(k_brevis ~ abundance_pct, data = votu_cells_unclassified)
+summary(lm_uc)
+
+
 ```
