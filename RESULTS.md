@@ -22,7 +22,7 @@ log-likelihood = -9,852,356.85, RAxML relative tree certainty = 0.732). I found 
 vOTU01 fell within the order Imitervirales, family Mesomimiviridae (0.97 bootstrap support), 
 vOTU04 was Asfuvirales, family AF_01 (1.0 bootstrap support), vOTU10 was Imitervirales, 
 family Mesomimiviridae (1.0 bootstrap support), vOTU14 was Pimascovirales, family PM_01 
-(1.0 bootstrap support), and vOTU15 was Algavirales, family AG_04 (Fig. 2).
+(1.0 bootstrap support), and vOTU15 was Algavirales, family AG_04.
 
 ## Metagenomic identification and characterization of giant viruses in incubation experiments: 
 
@@ -44,6 +44,6 @@ fell within Imitervirales, family IM_14 (1.0 bootstrap support), vOTU17 fell wit
 family IM_07 (1.0 bootstrap support), and vOTU18 fell within Imitervirales, family Mimiviridae 
 (1.0 bootstrap support, Fig. 2). vOTU19 could not be classified due to lack of shared marker 
 genes. The remaining vOTUs (vOTU03, vOTU07, vOTU09, vOTU12, vOTU13) clustered into unique 
-clades with no similarity to existing reference MAGs (Fig. 2).
+clades with no similarity to existing reference MAGs.
 
 
